@@ -1,0 +1,2059 @@
+# SummitQuest — Combined Phase 11 and Phase 12 Implementation
+
+Target release: v0.12.0
+
+Complete two consecutive development phases within this single implementation request:
+
+1. Phase 11 — Additional Educational Worlds (v0.11.0).
+2. Phase 12 — Expanded Educator Dashboard and Learning Analytics (v0.12.0).
+
+Complete implementation, integration, automated testing, and documentation of Phase 11 before proceeding to Phase 12.
+
+Continue automatically after each successful verification checkpoint.
+
+Do not stop merely to request approval between phases.
+
+If implementation is interrupted, preserve the latest stable checkpoint and document the exact remaining tasks.
+
+Prioritize working educational activities, correct data integration, accessibility, and verification over lengthy progress narration.
+
+## 1. Initial repository verification
+
+Before modifying anything, read:
+
+- PROJECT_SPEC.md
+- DEVELOPMENT_RULES.md
+- PROGRESS.md
+- CHANGELOG.md
+- TESTING.md
+
+The expected baseline is v0.10.0.
+
+The preceding implementation report confirmed:
+
+- All 12 Math Mountain curriculum stages are implemented.
+- All 78 automated tests across 18 suites pass.
+- TypeScript verification passes.
+- Production build passes.
+- 41 cosmetic shop items exist.
+- 10 adventure milestones exist.
+- 17 quest templates exist.
+- Four companions each have three evolution forms.
+- 85 mathematical concepts are registered.
+- Personalized Learning Path is implemented.
+- Playable Revision Camp is implemented.
+- Adaptive difficulty and concept mastery are implemented.
+- Spaced revision scheduling is implemented.
+- IndexedDB schema v5 is used.
+- JSON backup format v3 is used, with support for earlier versions.
+- Five additional educational worlds remain Coming Soon.
+
+Inspect the actual source code to verify these facts.
+
+Preserve all existing functionality and student data.
+
+Do not regenerate the application or reimplement completed phases unnecessarily.
+
+Inspect the existing architecture, particularly:
+
+- src/constants/worlds.ts
+- src/constants/levelStages.ts
+- src/constants/conceptRegistry.ts
+- src/constants/adaptiveConfig.ts
+- src/constants/quests.ts
+- src/constants/rewards.ts
+- src/algorithms/conceptMasteryEngine.ts
+- src/algorithms/adaptiveDifficulty.ts
+- src/algorithms/misconceptionEngine.ts
+- Existing recommendation and revision scheduling algorithms
+- src/components/activities/StageActivityRouter.tsx
+- src/components/activities/stageRegistry.ts
+- src/components/activities/RevisionQuestionRenderer.tsx
+- src/pages/RevisionCampPage.tsx
+- src/pages/LearningPathPage.tsx
+- src/pages/EducatorDashboardPage.tsx
+- src/storage/adaptiveRepository.ts
+- src/storage/completionRepository.ts
+- src/storage/exportImport.ts
+- src/storage/db.ts
+- Existing activity session persistence
+- Existing useStudentStore implementation
+
+Use actual repository paths where names differ.
+
+## 2. Permanent technical requirements
+
+SummitQuest must remain:
+
+- Completely free to develop and operate.
+- Entirely client-side.
+- Compatible with static website hosting.
+- Free of runtime artificial intelligence.
+- Free of external APIs and API keys.
+- Free of backend services.
+- Free of cloud databases.
+- Free of paid libraries and assets.
+- Free of billing requirements.
+- Free of external tracking and analytics SDKs.
+- Deterministic in educational algorithms, question generation, rewards, adaptation, and progression.
+
+Preserve React, TypeScript, Vite, Tailwind CSS, SVG artwork, and IndexedDB.
+
+All educational content must be stored locally or generated deterministically.
+
+Do not require internet connectivity to access educational content once the necessary application assets are available.
+
+Full PWA installation and service worker functionality remain reserved for Phase 14.
+
+Do not perform a comprehensive visual redesign. Phase 13 remains responsible for graphical polish.
+
+## 3. Educational audience and responsible design
+
+SummitQuest is designed primarily for students aged approximately 13–14, including learners who benefit from ADHD-friendly and dyslexia-friendly accommodations.
+
+The five additional worlds must remain age-respectful.
+
+Foundational literacy exercises may be simple, but their presentation must not infantilize older learners.
+
+Use English as the initial educational language for literacy activities.
+
+Separate language-specific content from reusable educational engines so additional languages can be supported in a future release.
+
+Do not claim that SummitQuest diagnoses, treats, cures, or clinically improves ADHD, dyslexia, memory disorders, or other medical conditions.
+
+These worlds provide educational practice and supportive learning activities.
+
+Performance in attention, memory, and literacy games must not be interpreted as intelligence, medical diagnosis, clinical severity, or proof of a disability.
+
+Do not use accessibility preferences as evidence of reduced academic ability.
+
+---
+
+# PART A — PHASE 11: ADDITIONAL EDUCATIONAL WORLDS
+
+Version checkpoint: v0.11.0
+
+Implement the five existing supportive educational worlds:
+
+- Sound Island.
+- Word Forest.
+- Memory Valley.
+- Story Kingdom.
+- Focus City.
+
+Preserve Math Mountain in its existing complete state.
+
+## 4. Shared educational architecture
+
+Before creating individual worlds, generalize the existing educational architecture where necessary.
+
+The existing concept registry and revision engine primarily support geometry.
+
+Extend them to support multiple educational domains without breaking existing GeometryConceptId identifiers or saved mathematical progress.
+
+Introduce a backward-compatible educational concept type or equivalent architecture supporting:
+
+- Geometry concepts.
+- Phonological and phonics concepts.
+- Spelling and vocabulary concepts.
+- Memory and sequencing skills.
+- Reading comprehension concepts.
+- Planning and organization skills.
+
+Every assessable concept should have:
+
+- Stable identifier.
+- Educational domain.
+- World identifier.
+- Display name.
+- Description.
+- Relevant curriculum stage.
+- Prerequisite concepts.
+- Supported difficulty levels.
+- Compatible educational activities.
+- Compatible question generators.
+- Assessment capabilities.
+- Revision capabilities.
+
+Do not rename the existing 85 mathematical concept identifiers.
+
+Do not discard existing mastery records.
+
+Reuse the current performance event, recommendation, mastery, adaptive difficulty, reward, and revision engines.
+
+Introduce a generalized activity registration system if necessary.
+
+Do not create five isolated applications inside SummitQuest.
+
+Every educational world must use the existing shared application architecture.
+
+## 5. Curriculum organization
+
+Inspect existing world nodes, identifiers, prerequisites, maps, and briefing information.
+
+Preserve established world identifiers and curriculum node identifiers wherever possible.
+
+Use existing nodes to organize the educational content.
+
+If additional curriculum nodes are necessary, introduce stable documented identifiers without changing existing identifiers.
+
+Each world should contain a structured learning path with progressively more challenging activities.
+
+Use the existing Discover, Explore, Practice, Challenge, and Boss Battle structure where suitable.
+
+Each world must contain:
+
+- Short educational explanations.
+- Interactive demonstrations.
+- Playable mini-games.
+- Independent assessments.
+- Educational progression.
+- A cumulative world challenge.
+- Appropriate revision activities.
+
+Do not mark a world or educational node as implemented until its actual educational activities are functional.
+
+All five worlds should be accessible independently from Math Mountain unless an existing legitimate prerequisite explicitly requires otherwise.
+
+A student must not need to complete geometry before accessing reading, spelling, memory, or planning activities.
+
+---
+
+# WORLD 1 — SOUND ISLAND
+
+## 6. Educational objectives
+
+Sound Island should teach and reinforce:
+
+- Phonological awareness.
+- Phonemic awareness.
+- Sound discrimination.
+- Sound-to-letter relationships.
+- Blending.
+- Segmenting.
+- Syllable identification.
+- Rhyming.
+- Initial, medial, and final sounds.
+- Common consonant blends.
+- Consonant digraphs.
+- Common vowel patterns.
+- Multisyllabic word recognition.
+
+Use age-appropriate English words and examples.
+
+Clearly distinguish letters from speech sounds.
+
+Do not imply that every English letter represents exactly one sound.
+
+Do not confuse syllables with phonemes.
+
+Recognize that English pronunciations can vary by accent and dialect.
+
+Use curated pronunciation metadata where necessary.
+
+Exclude ambiguous examples unless multiple valid pronunciations or answers are explicitly supported.
+
+## 7. Audio architecture
+
+Reuse the existing browser-native Web Speech text-to-speech functionality for spoken words and instructions.
+
+Do not introduce paid speech services, speech recognition APIs, cloud-generated audio, or external audio requests.
+
+Do not assume ordinary text-to-speech can accurately pronounce isolated phonemes, letter combinations, or every requested sound.
+
+Where isolated phonemes are essential, use verified locally stored audio assets if suitable assets are available under a documented license.
+
+Never fabricate pronunciation recordings.
+
+Do not simulate speech sounds using inaccurate synthetic tones or ordinary letter names.
+
+Provide:
+
+- Replay audio controls.
+- Adjustable speech rate where supported.
+- Volume controls where practical.
+- Clear instructions.
+- Graceful handling of unavailable speech synthesis.
+- A visual or text-supported alternative learning activity.
+
+For an assessment specifically measuring auditory discrimination, a text alternative must be identified as a different supported activity rather than falsely recording equivalent auditory mastery.
+
+Do not record the student's voice or request microphone permissions.
+
+Document browser-native TTS availability and offline voice limitations.
+
+## 8. Sound Island mini-games
+
+Implement eight functional educational mini-games.
+
+A. Sound Match
+
+Match spoken or otherwise reliably presented speech sounds with appropriate letters, graphemes, or words.
+
+B. Rhyme Harbor
+
+Identify words sharing the same ending sound.
+
+Use actual pronunciation metadata rather than spelling endings alone.
+
+C. Syllable Sailor
+
+Identify the number of syllables in words.
+
+Provide curated syllable segmentation.
+
+Allow valid pronunciation variations where appropriate.
+
+D. Blend Builder
+
+Combine supplied speech sounds or sound units to form words.
+
+E. Sound Splitter
+
+Identify and arrange the constituent speech sounds in a word.
+
+Clearly distinguish phoneme segmentation from letter segmentation.
+
+F. First and Last Sound
+
+Identify initial and final phonemes in words.
+
+Include words where the first or final grapheme contains multiple letters.
+
+G. Sound Pattern Explorer
+
+Practice common consonant blends, digraphs, vowel patterns, and syllable structures.
+
+H. Sound Detective
+
+Identify the word or sound pattern matching a supplied clue.
+
+Include sound-based comparisons and gradually more complex word structures.
+
+Every mini-game must offer appropriate beginner, intermediate, and advanced tiers.
+
+Avoid artificial difficulty based on faster audio playback or shorter response deadlines.
+
+## 9. Sound Island challenge
+
+Implement a cumulative assessment covering the taught phonological and phonics concepts.
+
+Include a mixture of recognition, matching, blending, segmentation, and syllable tasks.
+
+Use curated, validated word banks.
+
+Include appropriate audio capability checks.
+
+Allow replay without deducting rewards.
+
+Create a suitable final world encounter using the existing educational Boss Battle architecture.
+
+---
+
+# WORLD 2 — WORD FOREST
+
+## 10. Educational objectives
+
+Teach:
+
+- Spelling.
+- Vocabulary.
+- Word formation.
+- Word recognition.
+- Prefixes and suffixes.
+- Root words.
+- Compound words.
+- Synonyms.
+- Antonyms.
+- Homophones.
+- Contextual vocabulary.
+- Meaningful word families.
+- Common English spelling patterns.
+
+Use words appropriate for adolescent learners, with simpler foundational words available through adaptive practice.
+
+Include useful vocabulary from school, science, everyday life, travel, nature, and problem-solving.
+
+Do not rely exclusively on elementary-school vocabulary.
+
+## 11. Local vocabulary and spelling content
+
+Create a structured local vocabulary dataset.
+
+Each word entry may contain:
+
+- Stable word identifier.
+- Word.
+- Definition.
+- Part of speech.
+- Difficulty level.
+- Example sentence.
+- Relevant spelling pattern.
+- Prefix, root, and suffix information where applicable.
+- Synonyms.
+- Antonyms.
+- Homophones where applicable.
+- Pronunciation or syllable metadata where verified.
+
+Target a substantial curated dataset of at least 200 useful word entries, provided quality and mathematical-style validation standards can be maintained.
+
+Prioritize accurate definitions and unambiguous educational questions over reaching an arbitrary content count.
+
+Do not invent incorrect word definitions or relationships.
+
+Use original example sentences or appropriately licensed source material.
+
+Do not introduce copyrighted textbook content without permission.
+
+Clearly handle regional spelling variants such as color and colour when relevant.
+
+## 12. Word Forest mini-games
+
+Implement eight functional mini-games.
+
+A. Word Builder
+
+Arrange letters or meaningful word units to form a target word.
+
+Provide keyboard-accessible alternatives to dragging.
+
+B. Spelling Trail
+
+Complete missing letters, identify correct spellings, and type complete words.
+
+Use meaningful spelling patterns.
+
+C. Vocabulary Explorer
+
+Match words with definitions or appropriate contextual meanings.
+
+D. Prefix and Suffix Workshop
+
+Construct words using appropriate prefixes, roots, and suffixes.
+
+Explain how the resulting word meaning changes.
+
+E. Synonym and Antonym Quest
+
+Identify appropriate synonyms and antonyms within a specified context.
+
+Do not assume every synonym is interchangeable in every sentence.
+
+F. Homophone Detective
+
+Choose the appropriate word from homophones using contextual clues.
+
+G. Context Clues
+
+Infer the meaning of a word from a short sentence or passage.
+
+H. Word Repair
+
+Identify and correct spelling or word-choice errors in age-appropriate sentences.
+
+Allow multiple valid answers when the task supports them.
+
+Include immediate educational feedback explaining relevant spelling patterns or word meanings.
+
+## 13. Word Forest challenge
+
+Implement a cumulative literacy assessment covering spelling, vocabulary, word formation, contextual interpretation, and word relationships.
+
+Use deterministic question generation and curated content.
+
+Create an appropriate final world encounter.
+
+Record concept-specific evidence without treating spelling performance as a measure of general intelligence.
+
+---
+
+# WORLD 3 — MEMORY VALLEY
+
+## 14. Educational objectives
+
+Provide structured practice involving:
+
+- Visual matching.
+- Verbal information recall.
+- Sequence reconstruction.
+- Pattern recognition.
+- Spatial information.
+- Information grouping.
+- Order recall.
+- Chunking strategies.
+- Recognition of previously presented information.
+
+Describe these activities as practice with specific memory and organization tasks.
+
+Do not claim that game performance proves improvement in general working memory or clinical functioning.
+
+## 15. Memory activity design
+
+Create reusable deterministic memory activity engines.
+
+Support:
+
+- Seeded stimulus generation.
+- Configurable sequence lengths.
+- Configurable number of items.
+- Presentation and recall phases.
+- Optional replay during guided practice.
+- Accurate recognition and recall validation.
+- Partial-credit feedback where appropriate.
+- Session persistence.
+
+Do not require rapid responses.
+
+Students must control when they are ready to proceed from presentation to recall wherever compatible with the educational objective.
+
+Do not use short compulsory exposure periods as the default difficulty mechanism.
+
+For assessment tasks requiring unaided recall, distinguish between recall after one presentation and recall after repeated presentation.
+
+Do not penalize accessibility usage.
+
+## 16. Memory Valley mini-games
+
+Implement eight functional mini-games.
+
+A. Memory Match
+
+Match previously presented pairs of symbols, objects, words, or shapes.
+
+B. Sequence Bridge
+
+Reconstruct an ordered sequence of items.
+
+C. Pattern Keeper
+
+Observe and reproduce a visual or numerical pattern.
+
+D. Spatial Explorer
+
+Recall the positions of objects within an accessible grid.
+
+Provide textual or coordinate-based interaction alternatives.
+
+E. Story Sequence Memory
+
+Recall and reconstruct the order of events from a short original narrative.
+
+F. Word Basket
+
+Recall previously presented words or recognize them among alternatives.
+
+G. Chunking Workshop
+
+Organize information into meaningful groups to support recall.
+
+Teach grouping as a strategy rather than requiring memorization alone.
+
+H. Memory Detective
+
+Identify which item, sequence element, position, or pattern has changed.
+
+Difficulty may increase through:
+
+- Number of items.
+- Sequence length.
+- Similarity between distractors.
+- Number of relevant relationships.
+- Complexity of grouping.
+
+Do not make shorter timers or faster responses the primary difficulty mechanism.
+
+## 17. Memory Valley challenge
+
+Implement a cumulative assessment containing varied memory, matching, grouping, and sequencing activities.
+
+Create an appropriate final world encounter.
+
+Track performance on the specific educational tasks.
+
+Do not create diagnostic memory scores, IQ estimates, or clinical labels.
+
+---
+
+# WORLD 4 — STORY KINGDOM
+
+## 18. Educational objectives
+
+Teach and practice:
+
+- Literal reading comprehension.
+- Identifying the main idea.
+- Supporting details.
+- Vocabulary in context.
+- Event sequencing.
+- Cause and effect.
+- Character motivation.
+- Setting and narrative structure.
+- Inference.
+- Distinguishing facts from opinions.
+- Summarization.
+- Comparing information across passages.
+- Identifying evidence supporting a conclusion.
+
+Use age-appropriate original reading material.
+
+Include narrative, informational, descriptive, and explanatory passages.
+
+Use topics such as adventure, science, technology, nature, everyday decisions, history-inspired fictional settings, and problem-solving.
+
+## 19. Reading content library
+
+Create a substantial original local reading library.
+
+Target at least 24 distinct original passages across the supported difficulty levels, subject to maintaining content quality.
+
+Suggested passage lengths:
+
+- Beginner: approximately 50–100 words.
+- Intermediate: approximately 100–180 words.
+- Advanced: approximately 180–300 words.
+
+These are configurable guidelines, not mandatory reading-level standards.
+
+Include appropriate shorter alternatives for learners who benefit from reduced reading load.
+
+Each passage should contain:
+
+- Stable passage identifier.
+- Title.
+- Original text.
+- Passage type.
+- Difficulty.
+- Educational concept identifiers.
+- Literal comprehension questions.
+- Inference questions where appropriate.
+- Supporting evidence references.
+- Vocabulary explanations.
+- Validated answers.
+- Explanatory feedback.
+
+Questions must be answerable from the supplied passage or clearly identified background information.
+
+Do not require students to guess the author's intended answer where multiple interpretations are equally valid.
+
+Accept supported alternative interpretations in structured tasks where appropriate.
+
+Do not pretend unrestricted natural-language answers can be reliably graded using simple keyword matching.
+
+Use structured responses, selectable evidence, sentence ordering, or clearly constrained answer formats for automated assessment.
+
+Provide optional ungraded open-ended writing activities if useful.
+
+## 20. Story Kingdom mini-games
+
+Implement eight functional mini-games.
+
+A. Main Idea Quest
+
+Identify the central message or main idea of a passage.
+
+B. Detail Detective
+
+Locate specific supporting information within the text.
+
+C. Story Sequencer
+
+Arrange story events in a logically supported chronological order.
+
+D. Inference Explorer
+
+Draw conclusions from explicitly available textual evidence.
+
+E. Cause and Effect Castle
+
+Identify relationships between events and their consequences.
+
+F. Character Detective
+
+Identify character motivations, feelings, or decisions supported by the fictional passage.
+
+G. Fact or Opinion
+
+Distinguish factual claims, opinions, and unsupported assertions.
+
+H. Summary Builder
+
+Construct an accurate concise summary using structured sentence selection and organization.
+
+Require summaries to preserve essential information and exclude irrelevant details.
+
+## 21. Reading accessibility
+
+All passages must support the existing accessibility preferences.
+
+Include:
+
+- Adjustable typography.
+- Dyslexia-friendly font.
+- Adjustable line and word spacing.
+- Optional text-to-speech.
+- Paragraph segmentation.
+- Optional line highlighting.
+- Comfortable reading widths.
+- Optional vocabulary explanations.
+- Focus Mode.
+- Pause and resume.
+
+Allow the passage to remain visible while answering comprehension questions unless a specific memory activity requires otherwise.
+
+Record comprehension evidence independently from whether a student reads visually or uses text-to-speech.
+
+Do not misrepresent listening comprehension as unaided decoding or independent visual reading proficiency.
+
+## 22. Story Kingdom challenge
+
+Implement a cumulative reading comprehension assessment involving multiple passage types.
+
+Include literal questions, supported inferences, main ideas, vocabulary, sequencing, and evidence-based conclusions.
+
+Create an appropriate final world encounter.
+
+Record separate evidence for distinct reading comprehension concepts.
+
+---
+
+# WORLD 5 — FOCUS CITY
+
+## 23. Educational objectives
+
+Provide supportive activities involving:
+
+- Task planning.
+- Organization.
+- Prioritization.
+- Following multistep instructions.
+- Goal decomposition.
+- Relevant information selection.
+- Pattern and rule switching.
+- Self-checking strategies.
+- Managing distractions during educational tasks.
+- Choosing effective problem-solving sequences.
+
+Do not describe these activities as ADHD diagnosis or treatment.
+
+Avoid claiming that completing attention-related games demonstrates clinical improvement.
+
+## 24. Focus City activity design
+
+Use calm, predictable interfaces.
+
+Teach practical strategies that students can apply to schoolwork and everyday responsibilities.
+
+Provide examples involving:
+
+- Preparing for school.
+- Organizing assignments.
+- Planning a project.
+- Completing a science experiment.
+- Preparing materials for an educational activity.
+- Breaking a complex task into smaller steps.
+- Organizing a daily routine.
+- Checking work before submission.
+
+Do not require students to share actual personal schedules, sensitive information, or private responsibilities.
+
+Use fictional scenarios or optional locally stored student-created plans.
+
+## 25. Focus City mini-games
+
+Implement eight functional mini-games.
+
+A. Task Planner
+
+Break a larger objective into manageable steps.
+
+Arrange tasks into a reasonable completion sequence.
+
+B. Priority Puzzle
+
+Identify which tasks should be handled first based on supplied deadlines, dependencies, or importance.
+
+Accept multiple valid orderings when the constraints permit them.
+
+C. Instruction Navigator
+
+Follow a clear sequence of instructions to complete an educational mission.
+
+D. Organization Workshop
+
+Sort fictional school materials, tasks, or information into suitable categories.
+
+E. Rule Switch
+
+Apply changing classification rules.
+
+Clearly indicate when the active rule changes.
+
+Do not use misleading or unexplained rule changes.
+
+F. Relevant Information Detective
+
+Identify information needed to solve a problem and distinguish it from irrelevant details.
+
+G. Goal Builder
+
+Convert a broad goal into smaller, actionable steps.
+
+Accept valid alternative plans.
+
+H. Checkpoint Challenge
+
+Review a completed task, identify missing steps or mistakes, and apply a self-checking strategy.
+
+## 26. Optional practical organization tools
+
+Create lightweight reusable tools within Focus City.
+
+Include:
+
+- A simple checklist builder.
+- A task decomposition workspace.
+- A school assignment planner using fictional or optional student-entered tasks.
+- A reusable educational self-check checklist.
+
+All entered information remains local.
+
+Allow students to edit and delete their plans.
+
+Do not introduce external calendar synchronization, notifications, or online accounts.
+
+Do not award educational mastery merely for creating a checklist or adding tasks.
+
+## 27. Focus City challenge
+
+Implement a cumulative assessment using structured planning, organization, sequencing, and information selection tasks.
+
+Create an appropriate final world encounter.
+
+Allow students to explain their choices through supported structured responses.
+
+Do not assign diagnostic attention scores or interpret completion time as disability severity.
+
+---
+
+# PART B — CROSS-WORLD INTEGRATION
+
+## 28. Deterministic question generation and validation
+
+Create reusable question generator interfaces across all six worlds.
+
+Each generated question must contain suitable fields for:
+
+- Stable question identifier.
+- World identifier.
+- Curriculum node.
+- Concept identifiers.
+- Difficulty.
+- Educational objective.
+- Prompt.
+- Answer format.
+- Valid answers.
+- Distractors where applicable.
+- Validation method.
+- Progressive hints.
+- Worked solution or explanatory feedback.
+- Content or stimulus reference.
+- Deterministic seed.
+
+Support suitable question formats, including:
+
+- Multiple choice.
+- Multiple selection.
+- Matching.
+- Ordering.
+- Typed answers with constrained validation.
+- Word construction.
+- Visual grid interaction.
+- Memory reconstruction.
+- Text evidence selection.
+- Task planning with explicit constraints.
+- Existing geometric construction and proof formats.
+
+Avoid reducing all educational worlds to multiple-choice quizzes.
+
+Validate every generated question.
+
+Prevent:
+
+- Missing answers.
+- Contradictory questions.
+- Duplicate unintended answer options.
+- Incorrect linguistic information.
+- Unsupported reading comprehension interpretations.
+- Invalid sequence constraints.
+- Impossible matching tasks.
+- Incorrect answer validation.
+- Unintended ambiguity.
+
+Use existing deterministic seeds so sessions can be resumed accurately.
+
+## 29. Difficulty and mastery integration
+
+Integrate all additional educational worlds with Phase 10.
+
+Reuse the existing mastery and adaptive difficulty configuration.
+
+Preserve:
+
+- Concept-specific evidence.
+- Independent versus assisted performance.
+- Evidence weighting.
+- Confidence requirements.
+- Difficulty promotion.
+- Difficulty reduction.
+- Cooldown rules.
+- Manual difficulty selection.
+- Duplicate event prevention.
+- Accessibility-neutral evidence recording.
+
+Do not infer weakness in one educational domain from performance in another.
+
+For example, a student who struggles with spelling must not automatically receive easier mathematics questions.
+
+Do not automatically lower difficulty because a student chooses ADHD-friendly or dyslexia-friendly accessibility settings.
+
+Only adapt using relevant demonstrated educational performance.
+
+Apply different assessment evidence categories where necessary for memory tasks, reading with TTS, and auditory activities.
+
+Document the limitations of cross-domain comparisons.
+
+## 30. Revision Camp integration
+
+Expand Revision Camp to support all six educational worlds.
+
+Allow students to select:
+
+- A specific world.
+- A specific concept.
+- Recommended revision.
+- Mixed-concept revision.
+- Recently misunderstood concepts.
+- Optional stretch practice.
+
+Reuse the existing Quick, Standard, and Extended session sizes.
+
+Extend RevisionQuestionRenderer using modular world-specific renderers rather than creating a monolithic component.
+
+Reuse the existing spaced-revision interval configuration and scheduling engine.
+
+Ensure all recommendations lead to real available activities.
+
+Do not recommend content that requires missing audio capabilities without providing an appropriate alternative.
+
+Preserve targeted revision reward caps.
+
+Learning evidence must continue to be recorded after reward caps are reached.
+
+## 31. Gamification integration
+
+Integrate all additional worlds with the centralized:
+
+- ActivityCompletionEvent.
+- useStudentStore.recordActivityCompletion.
+- REWARD_CONFIG.
+- Achievement engine.
+- Quest engine.
+- Companion evolution.
+- Adventure milestones.
+- Collection system.
+- Concept mastery.
+- Learning history.
+- Atomic completion transactions.
+
+Preserve existing reward values and educational completion rules.
+
+Introduce new world-specific configuration only where necessary.
+
+Do not create separate currencies or reward engines.
+
+Expand quest eligibility so students can receive appropriate educational quests from any available world.
+
+Only count actual validated educational participation.
+
+Do not award completed construction or formal mathematical proof credit for unrelated activities.
+
+Preserve existing mathematical achievement requirements.
+
+Add a small documented set of appropriate cross-world or world-completion achievements if existing achievements are insufficient.
+
+Do not create unnecessary duplicate achievements.
+
+Recognize genuinely completed educational worlds in the Collection Book.
+
+Preserve all earned cosmetics, milestones, companions, and player progression.
+
+## 32. World navigation and progression
+
+Update the existing Learning Universe Map, world detail pages, and adventure headquarters.
+
+All six educational worlds should have real playable activities.
+
+Maintain stable world and curriculum identifiers.
+
+Display actual educational progress using persisted data.
+
+Ensure:
+
+- Valid prerequisite enforcement within each world.
+- Independent access between educational worlds.
+- Correct curriculum node status.
+- Accurate implementation flags.
+- Functional educational routing.
+- Continue Learning integration.
+- Profile-specific last-accessed activity state.
+- Valid recommendation destinations.
+- Appropriate world completion recognition.
+
+Do not make supportive educational worlds prerequisites for completing the existing Math Mountain curriculum.
+
+Do not retroactively invalidate Math Mountain completion certificates or previously earned achievements.
+
+## 33. Cross-world persistence
+
+Extend existing IndexedDB schema v5 and JSON backup v3 only where necessary.
+
+Persist:
+
+- Current world.
+- Current curriculum node.
+- Current educational activity.
+- Question identifier and seed.
+- Presented stimuli.
+- Audio activity state where applicable.
+- Submitted answers.
+- Current matching state.
+- Current sequence state.
+- Reading passage and current question.
+- Student-created structured plans.
+- Current difficulty.
+- Hint progression.
+- Assessment evidence.
+- Completion event identifiers.
+- Revision scheduling information.
+
+Allow students to pause, leave, refresh, and resume.
+
+Do not generate a different question when reopening an unfinished session.
+
+For memory tasks, preserve presentation and recall state without accidentally revealing the answer after refresh.
+
+Maintain strict profile isolation.
+
+Use backward-compatible migrations if new fields or stores are required.
+
+Never reset existing student data.
+
+---
+
+# PART C — PHASE 11 VERIFICATION CHECKPOINT
+
+## 34. Educational content tests
+
+Add automated tests covering:
+
+Sound Island:
+
+- Curated phoneme and grapheme relationships.
+- Supported pronunciation variants.
+- Syllable count validation.
+- Rhyming relationships.
+- Blending and segmentation.
+- Sound question generation.
+- Audio capability fallback logic.
+
+Word Forest:
+
+- Spelling validation.
+- Letter arrangement.
+- Word construction.
+- Definitions and answer mappings.
+- Prefix and suffix relationships.
+- Contextual homophone answers.
+- Supported spelling variants.
+- Valid distractor generation.
+
+Memory Valley:
+
+- Deterministic stimulus generation.
+- Matching correctness.
+- Sequence reconstruction.
+- Position recall.
+- Pattern validation.
+- Partial-credit logic where applicable.
+- Presentation and recall state handling.
+
+Story Kingdom:
+
+- Passage identifiers.
+- Answer references.
+- Supporting evidence mappings.
+- Event sequencing.
+- Structured comprehension validation.
+- Accepted alternative answers.
+- Question and passage consistency.
+
+Focus City:
+
+- Task dependency validation.
+- Valid alternative task ordering.
+- Priority constraints.
+- Instruction sequencing.
+- Classification rules.
+- Self-checking tasks.
+- Planning answer validation.
+
+Manually inspect curated educational content for linguistic and pedagogical accuracy.
+
+Automated tests alone do not establish that every generated educational passage, pronunciation, or vocabulary explanation is correct.
+
+## 35. Cross-world integration tests
+
+Add tests covering:
+
+- World and activity registration.
+- Concept registry expansion.
+- Preservation of all 85 existing mathematical concepts.
+- Independent world access.
+- Within-world progression.
+- Adaptive difficulty.
+- Cross-domain evidence isolation.
+- Revision question selection.
+- Recommendation eligibility.
+- Reward calculations.
+- Quest eligibility.
+- Companion progression.
+- World completion.
+- Achievement counters.
+- Duplicate event prevention.
+- Session restoration.
+- Profile isolation.
+- Storage migration.
+- Backup compatibility.
+- Regression of all previous Math Mountain activities.
+
+Run:
+
+npm test
+
+npm run lint
+
+npm run clean
+
+npm run build
+
+Require all automated tests to pass.
+
+Update documentation to v0.11.0 only after successful verification.
+
+Create a checkpoint if version control is available:
+
+v0.11.0 - Complete Educational Universe
+
+Record actual implemented world content, activity counts, concept counts, and test results.
+
+Automatically proceed to Phase 12 after successful verification.
+
+---
+
+# PART D — PHASE 12: EXPANDED EDUCATOR DASHBOARD
+
+Target version: v0.12.0
+
+## 36. Dashboard objectives
+
+Expand the existing EducatorDashboardPage into a comprehensive local educational overview for teachers, tutors, parents, and guardians.
+
+The dashboard should help adults understand:
+
+- What the student has practiced.
+- What educational content the student has completed.
+- Which concepts show demonstrated understanding.
+- Which concepts could benefit from further practice.
+- Whether performance is improving over time.
+- What assistance the student commonly uses.
+- Which revision activities are recommended.
+- How to provide appropriate educational support.
+
+Do not turn the dashboard into a surveillance or behavioral monitoring system.
+
+Do not provide diagnostic assessments of ADHD, dyslexia, memory disorders, attention disorders, intelligence, or psychological characteristics.
+
+## 37. Dashboard architecture
+
+Create reusable analytics selectors and pure deterministic aggregation functions.
+
+Use existing local data sources:
+
+- Student profiles.
+- Curriculum progression.
+- Concept mastery.
+- Performance events.
+- Learning history.
+- Activity sessions.
+- Revision queue.
+- Educational completion records.
+- Quest progress.
+- Achievement records.
+
+Do not introduce external analytics platforms.
+
+Avoid duplicating raw student data unnecessarily.
+
+Keep analytics derived from authoritative stored records.
+
+Use lazy loading where practical.
+
+Preserve the dashboard's existing read-only relationship with student educational progress.
+
+## 38. Dashboard navigation
+
+Organize the dashboard into clear sections:
+
+1. Student Overview.
+2. World Progress.
+3. Concept Mastery.
+4. Performance Trends.
+5. Learning History.
+6. Revision Insights.
+7. Educational Recommendations.
+8. Reports and Export.
+
+Provide a student profile selector.
+
+Only display information associated with the selected local profile.
+
+Do not combine records from different students accidentally.
+
+Provide clear empty states for new profiles.
+
+Avoid displaying fabricated statistics when no data exists.
+
+## 39. Student overview
+
+Display appropriate real metrics:
+
+- Educational activities completed.
+- Completed curriculum stages.
+- Completed educational worlds.
+- Distinct concepts practiced.
+- Concepts with demonstrated mastery.
+- Independent answer accuracy.
+- Assisted practice accuracy.
+- Recent learning activity.
+- Upcoming recommended revisions.
+- Current curriculum progression.
+
+For each metric, document its exact definition.
+
+Do not use XP or coin balance as a proxy for academic performance.
+
+Game progression and educational understanding must be presented separately.
+
+Do not calculate a combined academic score across unrelated educational domains.
+
+## 40. World progress analytics
+
+Display all six educational worlds.
+
+For each world, provide:
+
+- Completed curriculum nodes.
+- Available curriculum nodes.
+- Total intended curriculum nodes.
+- Educational progress percentage.
+- Activities completed.
+- Concepts practiced.
+- Concepts with sufficient mastery evidence.
+- Concepts recommended for practice.
+- Recent activity.
+- Relevant revision recommendations.
+
+Calculate curriculum progress from valid educational completion records.
+
+Clearly distinguish curriculum completion from mastery estimates.
+
+Do not interpret a world completion percentage as the percentage of an entire academic subject understood by the student.
+
+## 41. Concept mastery analytics
+
+Create an expandable concept mastery explorer.
+
+Group concepts by world and curriculum stage.
+
+For each concept, display:
+
+- Concept name.
+- Current mastery band.
+- Evidence count or confidence information.
+- Independent successes.
+- Assisted successes.
+- Recent performance.
+- Last practiced date.
+- Next recommended review.
+- Related educational activities.
+
+Support filtering by:
+
+- Educational world.
+- Curriculum stage.
+- Mastery band.
+- Evidence availability.
+- Revision status.
+
+Present Unassessed separately from low mastery.
+
+Do not assign a low score to concepts with no performance evidence.
+
+Clearly identify mastery estimates as configurable software heuristics.
+
+## 42. Performance trends
+
+Create accessible local charts for:
+
+- Activities completed over time.
+- Independent answer accuracy over time.
+- Assisted practice outcomes.
+- Concept mastery changes where historical evidence supports them.
+- Revision performance.
+- Educational world participation.
+- Difficulty progression.
+
+Provide appropriate filters such as:
+
+- Last 7 days.
+- Last 30 days.
+- All recorded history.
+- Custom date range where practical.
+- Selected educational world.
+
+Use real timestamps and stored performance events.
+
+Do not fabricate historical mastery values if only current estimates exist.
+
+Do not interpolate missing evidence in a misleading way.
+
+Display sample counts alongside percentages.
+
+Use appropriate denominators.
+
+If a period has no assessed answers, display No evidence rather than zero percent accuracy.
+
+Use accessible local SVG or lightweight existing charting utilities.
+
+Do not add large unnecessary charting dependencies.
+
+Provide a table or textual summary equivalent for every important chart.
+
+## 43. Assessment evidence quality
+
+Clearly distinguish:
+
+- Independently correct answers.
+- Correct answers after hints.
+- Successful guided practice.
+- Incorrect submitted answers.
+- Worked-solution exposure.
+- Validated constructions.
+- Completed structured proofs.
+- Passive lesson exposure.
+- Paused or unfinished sessions.
+
+Do not count a paused question as an incorrect answer.
+
+Do not calculate first-attempt accuracy using only students' final corrected answers.
+
+Do not classify accessibility tools as educational hints.
+
+Clearly explain when a metric is unavailable for a particular educational activity.
+
+For example, a memory recall activity and a geometry construction task may have different valid evidence structures.
+
+Do not force incompatible performance measures into one percentage.
+
+## 44. Misconception insights
+
+Use existing misconception definitions and actual recorded evidence.
+
+Display educational patterns such as:
+
+- Repeated confusion between triangle altitudes and medians.
+- Incorrect matching of corresponding sides.
+- Difficulties applying specific spelling patterns.
+- Unsupported reading inferences.
+- Mistakes in structured task ordering.
+
+Only display a specific misconception when supported by actual response evidence.
+
+Distinguish isolated errors from repeated patterns.
+
+Include:
+
+- Concept.
+- Observed pattern.
+- Supporting event count.
+- Relevant recent examples where appropriate.
+- Suggested educational activity.
+- Suggested teaching approach.
+
+Use supportive language.
+
+Avoid medical, psychological, and fixed-ability labels.
+
+## 45. Revision insights
+
+Expand the dashboard to display:
+
+- Concepts due for revision.
+- Upcoming revision recommendations.
+- Recently reviewed concepts.
+- Current review intervals.
+- Relevant revision history.
+- Independent recall evidence.
+- Suggested manageable revision sessions.
+
+Do not describe overdue revision as student failure.
+
+Do not create alarming notifications or attendance penalties.
+
+Allow educators to identify a suitable existing revision activity.
+
+Provide a shortcut to open that activity in the selected student's learning interface.
+
+Do not silently complete, modify, or award progress on behalf of the student.
+
+## 46. Accessibility overview
+
+Display the student's currently configured learning accommodations where appropriate:
+
+- Selected theme.
+- Typography preferences.
+- Text-to-speech availability and preferences.
+- Focus Mode.
+- Reduced motion.
+- Movement break settings.
+- Preferred difficulty mode.
+- Revision preferences.
+
+Clearly explain that these settings represent interface and learning preferences.
+
+Do not infer medical diagnoses from accessibility settings.
+
+Do not rank students according to the number of accommodations they use.
+
+Do not calculate a disability severity score.
+
+Allow adults to understand how the interface supports the learner without exposing unnecessary behavioral information.
+
+## 47. Learning history
+
+Provide a chronological educational activity history.
+
+Include:
+
+- Activity date.
+- Educational world.
+- Curriculum stage.
+- Activity name.
+- Difficulty.
+- Completion status.
+- Relevant assessed concepts.
+- Appropriate performance evidence.
+- Applicable assistance.
+- Revision status.
+
+Support filtering and pagination.
+
+Do not introduce background recording of every click, keystroke, cursor movement, or unrelated browser behavior.
+
+Only display educationally relevant stored events.
+
+## 48. Educational recommendations
+
+Create a deterministic educator recommendation layer using existing concept mastery, misconception, and revision data.
+
+Provide practical recommendations such as:
+
+- Revisit corresponding-side identification before advanced similarity exercises.
+- Practice identifying relevant textual evidence before independent inference questions.
+- Use shorter spelling exercises for a specific misunderstood pattern.
+- Offer a structured example before independent proof construction.
+- Review a previously learned concept through spaced practice.
+- Use a checklist to support a multistep educational task.
+
+Every recommendation must include:
+
+- Relevant educational concept.
+- Reason based on actual available evidence.
+- Suggested learning activity.
+- Suggested difficulty.
+- Appropriate supporting strategy.
+- Evidence sufficiency indication.
+
+Do not make medical or therapeutic recommendations.
+
+Do not claim that the system can determine whether a student requires medication, treatment, clinical assessment, or formal disability accommodations.
+
+Where evidence is insufficient, recommend collecting additional educational evidence rather than inventing a conclusion.
+
+## 49. Printable student report
+
+Implement a locally generated printable educational progress report.
+
+Include:
+
+- Student nickname.
+- Selected reporting period.
+- Report generation date.
+- Educational world progress.
+- Concepts practiced.
+- Demonstrated strengths.
+- Concepts recommended for further practice.
+- Independent and assisted performance summaries.
+- Revision recommendations.
+- Current learning accommodations.
+- Educational observations.
+- Suggested next steps.
+
+Use browser-native printing and print-specific CSS.
+
+Do not introduce paid PDF generation services.
+
+Allow users to save the report as PDF through the browser's normal print interface.
+
+Provide clear page breaks and a readable print layout.
+
+The report must explain that:
+
+- SummitQuest is an educational practice application.
+- Mastery estimates are software-generated educational heuristics.
+- Results are not clinical diagnoses.
+- Results are not standardized academic grades.
+- The report is not an official accredited assessment.
+
+Do not display private information from other student profiles.
+
+## 50. CSV and JSON exports
+
+Preserve the existing JSON student backup functionality.
+
+Add optional local CSV exports for:
+
+- Educational activity history.
+- Concept mastery summaries.
+- World progress.
+- Revision recommendations.
+
+Keep export generation entirely client-side.
+
+Use explicit column names and documented data definitions.
+
+Properly escape commas, quotes, line breaks, and spreadsheet formula-like text in user-entered values.
+
+Do not export unnecessary internal or sensitive information by default.
+
+Provide a clear description of what each export contains.
+
+Allow the user to select the desired student profile and date range.
+
+Do not automatically upload, email, or synchronize exported data.
+
+## 51. Educator privacy and access limitations
+
+The application is a local multi-profile system, not a secure online school management platform.
+
+Do not claim that local profile selection creates enterprise-grade authentication or access control.
+
+Clearly document that people with access to the same browser application or exported files may access local educational records.
+
+Do not create fake authentication mechanisms or insecure hardcoded passwords.
+
+If an existing optional local dashboard protection mechanism exists, preserve it and accurately document its limitations.
+
+Do not introduce external teacher accounts or a backend.
+
+Do not require real names, student email addresses, school identification numbers, or medical information.
+
+Keep the dashboard read-only with respect to grades, rewards, and educational completion.
+
+---
+
+# PART E — SHARED REQUIREMENTS
+
+## 52. Accessibility
+
+Preserve all existing accessibility settings:
+
+- Soft Light theme.
+- Warm Paper theme.
+- Calm Dark theme.
+- Atkinson Hyperlegible typography.
+- Adjustable font size.
+- Adjustable letter spacing.
+- Adjustable word spacing.
+- Adjustable line spacing.
+- Reduced motion.
+- Focus Mode.
+- Browser-native text-to-speech.
+- Optional movement breaks.
+- Keyboard navigation.
+- Visible focus indicators.
+- Touch-friendly controls.
+
+Every new activity must remain functional with keyboard-only navigation.
+
+Provide alternatives to dragging, precise pointer movement, and visual-only interactions where educationally appropriate.
+
+Use clear labels and symbols alongside colors.
+
+Present short instructions and one primary educational task at a time.
+
+Avoid compulsory timers, speed penalties, distracting effects, and excessive simultaneous information.
+
+Do not deduct XP, coins, or mastery for using accessibility tools or taking breaks.
+
+## 53. Visual design
+
+Preserve existing world artwork and SummitQuest visual identity.
+
+Use lightweight original local SVG illustrations where necessary.
+
+Do not introduce external image dependencies.
+
+Do not undertake the full Phase 13 graphical redesign.
+
+Prioritize functional educational content and accessible interaction.
+
+All educator charts and tables must remain readable on desktop and mobile devices.
+
+## 54. Software architecture
+
+Keep educational content, pure algorithms, question generation, answer validation, presentation, persistence, and analytics separate.
+
+Avoid creating excessively large monolithic activity components.
+
+Use world-level and activity-level lazy loading.
+
+Preserve the existing mathematical stage chunking architecture.
+
+Avoid importing every world-specific activity into the initial application bundle.
+
+Inspect shared components for accidental cross-world eager imports.
+
+Document significant bundle-size increases.
+
+Reserve comprehensive performance optimization for Phase 14, but avoid introducing obvious unnecessary bundle growth.
+
+## 55. Data integrity
+
+Use the existing IndexedDB transaction architecture.
+
+Prevent:
+
+- Duplicate activity completion events.
+- Duplicate mastery evidence.
+- Duplicate reward payouts.
+- Duplicate quest progress.
+- Cross-profile data contamination.
+- Invalid educational references.
+- Incorrect world completion.
+- Lost activity sessions.
+- Destructive migrations.
+
+If persistence fails, preserve recoverable session state and communicate the failure accurately.
+
+Do not display a successful save or reward transaction before it succeeds.
+
+Preserve all previously earned rewards and educational accomplishments.
+
+---
+
+# PART F — FINAL TESTING AND VERIFICATION
+
+## 56. Educator Dashboard automated tests
+
+Add automated tests covering:
+
+- Student profile selection.
+- Profile-specific analytics.
+- Correct world progress calculations.
+- Correct curriculum completion denominators.
+- Independent answer accuracy.
+- Assisted answer accuracy.
+- First-attempt accuracy.
+- Missing-evidence handling.
+- Unassessed concept handling.
+- Date range filtering.
+- Historical performance aggregation.
+- Evidence sample counts.
+- Mastery summaries.
+- Misconception eligibility.
+- Revision recommendations.
+- Learning history filtering.
+- Recommendation validity.
+- CSV generation.
+- CSV escaping and formula injection prevention.
+- Export profile isolation.
+- Report data generation.
+- Preservation of read-only educational records.
+
+Use synthetic learning histories with analytically verifiable expected results.
+
+## 57. Required analytics verification scenarios
+
+Scenario A — New student
+
+A student profile has no educational activity history.
+
+Expected:
+
+- No invented mastery scores.
+- No fabricated accuracy.
+- Unassessed concepts clearly identified.
+- A suitable introductory recommendation.
+
+Scenario B — Independent and assisted performance
+
+A student provides ten assessed answers, including six independently correct answers, two answers corrected with educational hints, and two incorrect final answers.
+
+Expected:
+
+- Independent success rate correctly calculated using the documented denominator.
+- Final success rate correctly calculated.
+- Assisted and independent evidence clearly distinguished.
+- No double counting.
+
+Scenario C — Paused activity
+
+A student pauses an unfinished activity without submitting an incorrect answer.
+
+Expected:
+
+- No incorrect-answer event is generated.
+- No mastery deduction occurs.
+- Continue Learning remains available.
+
+Scenario D — Multiple profiles
+
+Two students have different learning histories, purchases, mastery records, and revision schedules.
+
+Expected:
+
+- All analytics, exports, and recommendations remain isolated by profile.
+
+Scenario E — Cross-domain performance
+
+A student performs well in mathematics but struggles with selected spelling activities.
+
+Expected:
+
+- Mathematical mastery remains unaffected by spelling performance.
+- Recommendations target the relevant spelling concepts.
+- No combined intelligence or disability score is generated.
+
+Scenario F — Multiple valid plans
+
+A Focus City question permits several task orderings that satisfy all stated dependencies.
+
+Expected:
+
+- Every supported valid ordering is accepted.
+- Invalid orderings are rejected with relevant feedback.
+
+Scenario G — Audio unavailable
+
+A browser cannot provide the required speech output.
+
+Expected:
+
+- No application crash.
+- Clear capability explanation.
+- Suitable alternative learning activity.
+- No false auditory assessment credit.
+
+Scenario H — Existing completed Math Mountain profile
+
+A student completed Math Mountain before upgrading to Phase 11.
+
+Expected:
+
+- Existing completion remains valid.
+- All certificates, rewards, achievements, and educational progress remain intact.
+- New worlds become independently accessible.
+- Previous activities remain playable.
+
+## 58. Comprehensive regression testing
+
+Verify all functionality from Phases 1–12.
+
+Include:
+
+- Student onboarding.
+- Multi-profile management.
+- Accessibility settings.
+- All existing themes.
+- All 12 Math Mountain stages.
+- Mathematical Proof Builder.
+- All existing mathematical Boss Battles.
+- Final Summit Boss.
+- Completion certificates.
+- Companion evolution.
+- Avatar customization.
+- Cosmetic inventory.
+- Atomic shop purchases.
+- Quests.
+- Adventure milestones.
+- Adaptive learning.
+- Concept mastery.
+- Personalized Learning Path.
+- Revision Camp.
+- All five additional educational worlds.
+- Cross-world activity routing.
+- Educational recommendations.
+- Expanded Educator Dashboard.
+- CSV exports.
+- Printable reports.
+- IndexedDB persistence.
+- JSON backup and restoration.
+- Activity pause and resume.
+- Duplicate event prevention.
+- Educational prerequisite enforcement.
+
+Do not delete, skip, or weaken existing automated tests merely to obtain passing results.
+
+## 59. Final automated verification
+
+Run:
+
+npm test
+
+npm run lint
+
+npm run clean
+
+npm run build
+
+Require all automated tests to pass.
+
+Report:
+
+- Initial automated test count.
+- Tests added during Phase 11.
+- Tests added during Phase 12.
+- Final passing test count.
+- Failed tests.
+- Skipped tests.
+- Number of test suites.
+- TypeScript verification results.
+- Production build results.
+- Initial JavaScript bundle size.
+- Final JavaScript bundle size.
+- Lazy-loaded world and activity chunk sizes.
+- IndexedDB schema version.
+- JSON backup format version.
+
+Execute actual browser interaction tests if the environment supports them.
+
+Do not claim browser interactions, TTS playback, screen-reader behavior, touch interaction, printing, or IndexedDB reload persistence have been verified unless the tests were actually executed.
+
+Record remaining manual verification separately.
+
+## 60. Production bundle audit
+
+Inspect the entire production dist directory.
+
+Verify exclusion of:
+
+- DevProgressionHarness.
+- Simulated activity controls.
+- Development sandbox code.
+- jsxDEV.
+- Runtime AI SDKs.
+- Gemini API references.
+- API keys.
+- Backend dependencies.
+- External analytics and tracking scripts.
+- Pasted development prompts.
+- Unnecessary workspace artifacts.
+
+Verify that educational content, diagrams, artwork, and applicable audio assets are local.
+
+Verify that production hosting does not require a backend.
+
+Document any browser-native TTS capabilities that may require connectivity depending on installed voices.
+
+---
+
+# PART G — DOCUMENTATION AND CHECKPOINTS
+
+## 61. Documentation updates
+
+Update:
+
+- PROJECT_SPEC.md
+- DEVELOPMENT_RULES.md
+- PROGRESS.md
+- CHANGELOG.md
+- TESTING.md
+
+Document Phase 11 and Phase 12 separately.
+
+Include:
+
+- Implemented educational worlds.
+- Actual curriculum node identifiers.
+- Educational objectives.
+- Actual mini-game counts.
+- Content dataset sizes.
+- Vocabulary and passage counts.
+- Audio architecture and limitations.
+- Question generation architecture.
+- Cross-world concept registry.
+- Adaptive learning integration.
+- Revision integration.
+- Reward and achievement integration.
+- World progression.
+- Educator Dashboard architecture.
+- Analytics metric definitions.
+- Report generation.
+- CSV export behavior.
+- Privacy limitations.
+- Storage migrations.
+- Backup compatibility.
+- Modified and newly created files.
+- Actual automated test results.
+- Outstanding browser tests.
+- Known bugs and limitations.
+
+Document the difference between educational practice, software-generated mastery estimates, standardized academic assessment, and medical diagnosis.
+
+Update package.json and the documented version to v0.12.0 only if both phases are genuinely implemented and verification passes.
+
+Keep manual browser acceptance separate from automated implementation verification.
+
+## 62. Authoritative roadmap
+
+Preserve the established roadmap.
+
+After successful completion:
+
+- Phases 1–8: Foundation and complete Math Mountain curriculum.
+- Phase 9: Adventure Features, Shop, Quests, and Companion Evolution.
+- Phase 10: Adaptive Learning and Targeted Revision.
+- Phase 11: Additional Educational Worlds.
+- Phase 12: Expanded Educator Dashboard.
+- Phase 13: Comprehensive Visual Redesign and Graphical Polish.
+- Phase 14: Final Testing, Optimization, Accessibility Verification, and PWA.
+- Phase 15: Free Static Website Deployment (v1.0.0).
+
+Do not confuse development phase numbering with curriculum stage numbering.
+
+## 63. Final implementation report
+
+Provide a concise structured report containing:
+
+A. Initial repository verification.
+
+B. Sound Island implementation results.
+
+C. Word Forest implementation results.
+
+D. Memory Valley implementation results.
+
+E. Story Kingdom implementation results.
+
+F. Focus City implementation results.
+
+G. A table showing all six educational worlds, implemented curriculum nodes, playable activities, concepts, and completion requirements.
+
+H. Actual educational content dataset sizes.
+
+I. Cross-world adaptive learning integration.
+
+J. Revision Camp integration.
+
+K. Quest, achievement, and companion integration.
+
+L. Expanded Educator Dashboard features.
+
+M. Analytics definitions and example verified calculations.
+
+N. Printable report and CSV export functionality.
+
+O. Storage and backup compatibility.
+
+P. Actual automated test results.
+
+Q. Production build and bundle audit.
+
+R. Outstanding manual browser testing requirements.
+
+S. Known educational, technical, audio, and privacy limitations.
+
+T. Actual final project version.
+
+U. Next development phase: Phase 13 — Comprehensive Visual Redesign.
+
+## 64. Checkpoints and interruption recovery
+
+Previous AI Studio sessions have been interrupted by usage limits.
+
+Update PROGRESS.md throughout implementation, not only at the end.
+
+Create additional recovery checkpoints after each educational world when supported.
+
+Suggested checkpoints:
+
+- Phase 11A - Sound Island.
+- Phase 11B - Word Forest.
+- Phase 11C - Memory Valley.
+- Phase 11D - Story Kingdom.
+- Phase 11E - Focus City.
+- v0.11.0 - Complete Educational Universe.
+- v0.12.0 - Complete Educational Universe and Educator Dashboard.
+
+Record:
+
+- Last completed checkpoint.
+- Current incomplete implementation.
+- Completed components.
+- Modified files.
+- Newly created files.
+- Remaining components.
+- Actual automated test results.
+- Outstanding errors.
+- Exact next implementation tasks.
+
+Do not claim that commits or snapshots were created unless they actually exist.
+
+If interrupted, ensure another development session can resume without repeating completed work.
+
+## 65. Scope restrictions
+
+Complete only:
+
+- Phase 11 — Additional Educational Worlds.
+- Phase 12 — Expanded Educator Dashboard.
+
+Do not implement:
+
+- Comprehensive graphical redesign.
+- Full visual overhaul.
+- Final PWA service worker.
+- Final deployment.
+- External authentication.
+- Backend services.
+- Cloud synchronization.
+- Online multiplayer.
+- Runtime AI.
+- Paid educational content.
+
+Do not proceed to Phase 13.
+
+The objective is a stable, fully integrated, automatically verified v0.12.0 release containing six playable educational worlds, shared personalized learning and revision systems, and a comprehensive local educator dashboard.
+
+Begin implementation now.

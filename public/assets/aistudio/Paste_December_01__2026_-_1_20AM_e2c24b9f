@@ -1,0 +1,1925 @@
+# SummitQuest — Combined Phase 9 and Phase 10 Implementation
+
+Target release: v0.10.0
+
+Complete two consecutive development phases within this single implementation request:
+
+1. Phase 9 — Expanded Adventure Features, Shop, Quests, Customization, and Companion Evolution (v0.9.0).
+2. Phase 10 — Adaptive Learning, Personalized Difficulty, Concept Mastery, and Targeted Spaced Revision (v0.10.0).
+
+Execute these phases sequentially.
+
+Complete implementation, integration, automated verification, and documentation for Phase 9 before proceeding to Phase 10.
+
+Do not stop merely to request approval between phases.
+
+If execution is interrupted or a blocking issue cannot be resolved, preserve the last stable checkpoint and document the exact remaining tasks.
+
+Prioritize functional implementation and verification over lengthy progress narration.
+
+## 1. Existing project verification
+
+Before modifying anything, read:
+
+- PROJECT_SPEC.md
+- DEVELOPMENT_RULES.md
+- PROGRESS.md
+- CHANGELOG.md
+- TESTING.md
+
+The expected current version is v0.8.0.
+
+The previous verification report confirmed:
+
+- All 12 Math Mountain curriculum stages are implemented and registered.
+- All 60 automated tests across 16 suites pass.
+- TypeScript static checking passes.
+- Production build passes.
+- Mathematical Proof Builder is implemented.
+- Stage-specific Boss Battles are implemented.
+- Final Summit Boss and completion certificate are implemented.
+- Stage-level lazy loading is implemented.
+- IndexedDB schema v4 is currently used.
+- Existing reward, quest, achievement, adaptive difficulty, concept mastery, and revision scheduling foundations exist.
+- Five supportive cognitive and literacy worlds remain Coming Soon.
+- Manual browser testing remains outstanding for several educational interactions.
+
+Inspect the actual repository to confirm these facts.
+
+Preserve all existing mathematical engines, educational activities, student data, progression rules, and completed functionality.
+
+Do not regenerate the application or replace working systems.
+
+Inspect existing implementations before expanding them, particularly:
+
+- rewardEngine.ts
+- achievementEngine.ts
+- adaptiveDifficulty.ts
+- progression.ts
+- progressionConfig.ts
+- curriculum.ts
+- rewards.ts
+- companions.ts
+- shopItems.ts
+- QUEST_TEMPLATES
+- computeNextRevisionSchedule
+- useStudentStore
+- studentRepository.ts
+- completionRepository.ts
+- Existing activity session repositories
+- Existing concept mastery and revision queue implementations
+- ShopPage
+- ProfilePage
+- HomePage
+- AchievementsPage
+- RewardFeedbackModal
+- EducatorDashboardPage
+
+Use actual repository paths where names differ.
+
+## 2. Permanent requirements
+
+SummitQuest must remain:
+
+- Completely free to develop and operate.
+- Entirely client-side.
+- Compatible with static website hosting.
+- Free of runtime artificial intelligence.
+- Free of external APIs.
+- Free of API keys.
+- Free of backend services.
+- Free of cloud databases.
+- Free of paid libraries or assets.
+- Free of billing requirements.
+- Deterministic in its educational, adaptive, reward, and progression algorithms.
+
+Maintain React, TypeScript, Vite, Tailwind CSS, SVG, and IndexedDB.
+
+Preserve backward-compatible local data storage.
+
+Do not collect unnecessary personal information.
+
+Do not introduce advertising, real-money transactions, subscriptions, loot boxes, gambling mechanics, or manipulative engagement systems.
+
+All essential educational content, accessibility features, hints, and revision activities must remain freely accessible.
+
+Do not perform a comprehensive graphical redesign. Phase 13 remains responsible for that work.
+
+---
+
+# PART A — PHASE 9: EXPANDED ADVENTURE FEATURES
+
+Version checkpoint: v0.9.0
+
+## 3. Adventure progression
+
+Expand the existing adventure progression system without replacing the established player XP, level, rank, and educational progression systems.
+
+Introduce meaningful adventure milestones based on genuine educational achievements.
+
+Examples:
+
+- First completed educational activity.
+- First completed curriculum stage.
+- First successful geometric construction.
+- First independently completed mathematical proof.
+- First completed Boss Battle.
+- Completion of several different mathematical concepts.
+- Completion of Math Mountain.
+- Successful targeted revision milestones.
+
+Create a centralized adventure milestone registry.
+
+Each milestone should contain:
+
+- Stable identifier.
+- Name.
+- Description.
+- Unlock requirements.
+- Associated educational accomplishment.
+- Optional cosmetic reward.
+- Original SVG artwork or icon.
+- Completion status.
+
+Evaluate milestones deterministically using existing learning records and progress.
+
+Previously earned accomplishments should be recognized without requiring students to repeat activities.
+
+Prevent duplicate rewards when milestones are recalculated, profiles are restored, or the application is refreshed.
+
+Adventure milestones must not bypass educational prerequisites.
+
+## 4. Avatar customization
+
+Expand the existing student avatar system.
+
+Allow students to customize their avatars using locally rendered SVG components.
+
+Include categories such as:
+
+- Hairstyles.
+- Hair colors.
+- Skin tones.
+- Adventure outfits.
+- Hats and headwear.
+- Backpacks.
+- Accessories.
+- Adventure badges.
+- Backgrounds.
+
+Provide inclusive appearance options without assigning educational abilities, personality traits, or performance characteristics to physical appearances.
+
+Provide several free starter options in every essential customization category.
+
+Additional cosmetic items may be unlocked through educational milestones or purchased using earned virtual coins.
+
+Create a modular avatar renderer that combines compatible SVG layers.
+
+Ensure:
+
+- Equipped items are previewed immediately.
+- Only owned or unlocked items can be equipped.
+- Incompatible items are handled safely.
+- Missing or retired items have sensible fallbacks.
+- Avatar customization remains independent of educational performance.
+- Cosmetic choices do not affect mathematical difficulty or reward amounts.
+
+Persist avatar ownership and equipment separately for each student profile.
+
+Allow students to reset their equipped appearance without deleting purchased items.
+
+## 5. Companion evolution system
+
+Extend the existing companion system and preserve all current starter companions.
+
+Inspect the existing companion definitions rather than replacing them with unrelated characters.
+
+Create a reusable companion evolution architecture.
+
+Each companion should have three progression forms:
+
+- Form 1: Starter Companion.
+- Form 2: Adventuring Companion.
+- Form 3: Summit Guardian.
+
+Give each form:
+
+- A stable identifier.
+- An original SVG appearance.
+- A short description.
+- A clearly displayed evolution requirement.
+- A corresponding educational milestone.
+
+Use genuine educational accomplishments to unlock evolution.
+
+Suitable requirements may include:
+
+- Completed educational activities.
+- Completed curriculum stages.
+- Demonstrated mastery of different concepts.
+- Validated constructions.
+- Completed Boss Battles.
+- Successful revision sessions.
+
+Centralize all evolution thresholds in a documented COMPANION_EVOLUTION_CONFIG or equivalent existing configuration.
+
+Do not require spending coins to unlock educationally earned evolution.
+
+Do not require daily attendance or uninterrupted streaks.
+
+Companions must never lose evolution progress because a student takes a break.
+
+Recognize existing historical accomplishments when introducing the evolution system.
+
+Prevent duplicate evolution rewards.
+
+Preserve the student's original companion choice.
+
+If companion switching is supported, preserve the evolution progress of previously owned companions.
+
+## 6. Companion interactions
+
+Add lightweight companion interactions throughout the adventure.
+
+Examples:
+
+- Welcoming the student back.
+- Celebrating a completed educational activity.
+- Encouraging the student after an incorrect answer.
+- Suggesting an optional revision activity.
+- Recognizing a newly mastered concept.
+- Celebrating a companion evolution.
+- Offering an optional movement break.
+
+Use deterministic message banks and local application state.
+
+Do not use runtime conversational AI.
+
+Do not pretend the companion is a real person or has independent emotional needs.
+
+Companions must not express disappointment, loneliness, abandonment, or guilt when a student leaves or takes a break.
+
+Messages must be supportive, concise, age-appropriate, and nonjudgmental.
+
+Allow companion messages and animations to be reduced or disabled in Focus Mode.
+
+Respect reduced-motion preferences.
+
+Companion interactions must not obstruct educational tasks.
+
+## 7. Companion customization
+
+Allow students to personalize companions using:
+
+- Cosmetic accessories.
+- Hats.
+- Scarves.
+- Adventure equipment.
+- Decorative badges.
+- Backgrounds or display environments.
+
+Use original locally rendered SVG assets.
+
+Provide free customization options alongside unlockable cosmetics.
+
+Companion accessories must not provide educational advantages or modify assessment scores.
+
+Persist companion ownership, evolution, accessories, and equipped items per profile.
+
+## 8. Expanded Expedition Shop
+
+Extend the existing ShopPage and SHOP_ITEMS catalog.
+
+Do not replace the existing shop or invalidate previously purchased items.
+
+Introduce organized shop categories:
+
+- Avatar outfits.
+- Avatar accessories.
+- Companion accessories.
+- Adventure backgrounds.
+- Decorative badges.
+- Collectible items.
+- Special milestone cosmetics.
+
+Create approximately 30–40 total distinct cosmetic items, including existing catalog items.
+
+Every item must have:
+
+- Stable identifier.
+- Display name.
+- Description.
+- Category.
+- Price in virtual coins, where applicable.
+- Original SVG preview.
+- Ownership status.
+- Equipment compatibility.
+- Optional educational milestone requirement.
+
+Use transparent and predictable virtual coin prices.
+
+Do not implement randomized purchases, loot boxes, paid shortcuts, real-world monetary prices, or artificial purchase urgency.
+
+Allow students to preview cosmetic items before purchasing.
+
+Clearly display:
+
+- Current coin balance.
+- Item price.
+- Owned items.
+- Equipped items.
+- Unlock requirements.
+- Insufficient coin messages.
+
+All previously owned items must remain owned.
+
+## 9. Shop transaction integrity
+
+Implement or extend a centralized purchase validation system.
+
+Verify that:
+
+- The item exists.
+- The student is eligible to purchase it.
+- The student does not already own the item.
+- The student has sufficient coins.
+- The item price is valid.
+- The purchase is associated with the correct student profile.
+
+Purchases must be atomic IndexedDB transactions.
+
+Coin deductions and item ownership updates must either both succeed or both fail.
+
+Prevent:
+
+- Negative balances.
+- Duplicate purchase deductions.
+- Rapid double-click purchases.
+- Ownership duplication.
+- Cross-profile purchases.
+- Invalid item identifiers.
+- Client state inconsistencies after refresh.
+- Partial transactions.
+
+Do not treat legitimate cosmetic spending as an educational penalty.
+
+Use the existing centralized reward and economy architecture.
+
+Keep all shop prices in a documented configuration.
+
+## 10. Adventure collection book
+
+Create an Adventure Collection or equivalent section within the existing profile or achievement interface.
+
+Display:
+
+- Owned avatar items.
+- Owned companion accessories.
+- Collected badges.
+- Unlocked adventure milestones.
+- Companion evolution forms.
+- Completed educational worlds.
+- Summit completion certificates.
+
+Allow filtering by category and ownership status.
+
+Show clear unlock requirements for locked items.
+
+Do not use mystery rewards or randomized rarity mechanics.
+
+Collection completion must remain optional and must not interfere with educational progress.
+
+## 11. Daily and weekly quests
+
+Expand the existing quest system and QUEST_TEMPLATES.
+
+Reuse existing quest identifiers, progress tracking, reward calculations, and persistence wherever possible.
+
+Create varied educational quests.
+
+Daily quest examples:
+
+- Complete two educational practice activities.
+- Revise one recommended mathematical concept.
+- Complete a valid geometric construction.
+- Answer a set of mathematical questions correctly.
+- Explore an interactive educational laboratory.
+- Complete a previously unfinished activity.
+
+Weekly quest examples:
+
+- Practice three different mathematical concepts.
+- Complete several educational challenges.
+- Complete a Boss Battle.
+- Demonstrate mastery improvement in multiple concepts.
+- Complete several targeted revision activities.
+- Successfully construct different geometric objects.
+- Complete a qualifying mathematical proof.
+
+Also introduce long-term adventure quests based on educational milestones.
+
+Quests must adapt to the content actually available to the student.
+
+Never assign quests requiring locked or unimplemented activities.
+
+Do not require access to the five unfinished educational worlds.
+
+Do not require advanced mathematical concepts before students have reached them.
+
+Use deterministic quest selection and centralized eligibility rules.
+
+## 12. Quest scheduling and fairness
+
+Implement or verify local quest scheduling using local calendar dates.
+
+Support:
+
+- Daily quest rollover.
+- Weekly quest rollover.
+- Persistent quest progress.
+- Completed quest history.
+- Claimed reward history.
+- Deterministic quest selection.
+- Profile isolation.
+- Safe handling of date changes and time-zone changes.
+
+Do not penalize students for missing a day or week.
+
+Do not remove previously earned rewards.
+
+Allow previously completed but unclaimed quest rewards to remain claimable.
+
+Avoid requiring consecutive-day attendance.
+
+Do not use manipulative notifications or artificial urgency.
+
+The application has no trusted backend clock, so document the limitations of local date-based scheduling rather than claiming server-grade anti-cheat protection.
+
+Prevent ordinary accidental duplicate rewards from clock changes, refreshes, and backup restores.
+
+## 13. Quest interface
+
+Create an organized quest journal or expand the existing quest presentation.
+
+Include sections for:
+
+- Daily quests.
+- Weekly quests.
+- Long-term adventure quests.
+- Completed quests.
+- Claimable rewards.
+
+Display:
+
+- Quest name.
+- Clear educational objective.
+- Current progress.
+- Required progress.
+- Reward.
+- Completion status.
+- Relevant activity shortcut.
+
+When selecting a quest, navigate to a valid accessible activity.
+
+Do not route students to locked, unavailable, or already invalidated activity destinations.
+
+Make progress indicators accessible to screen readers.
+
+Allow students to ignore quests without losing educational functionality.
+
+## 14. Improved Adventure Headquarters
+
+Extend HomePage while preserving existing navigation and functionality.
+
+Include appropriately organized sections for:
+
+- Continue Learning.
+- Current companion and evolution progress.
+- Active adventure quests.
+- Recent accomplishments.
+- Suggested educational activity.
+- Adventure milestones.
+- Player level and rank.
+- Current coin balance.
+- Current world progress.
+
+Use real stored data rather than placeholder statistics.
+
+Provide an appropriate empty state for newly created profiles.
+
+Keep the interface calm and avoid displaying every possible feature simultaneously.
+
+In Focus Mode, prioritize Continue Learning and the student's next educational task.
+
+## 15. Reward presentation improvements
+
+Extend RewardFeedbackModal and related existing feedback components.
+
+Display actual earned rewards, where applicable:
+
+- XP.
+- Coins.
+- Educational stars.
+- Level increases.
+- Rank increases.
+- Completed quests.
+- Newly unlocked achievements.
+- Newly unlocked cosmetics.
+- Companion evolution.
+- Adventure milestones.
+
+Combine simultaneous accomplishments into a clear summary.
+
+Do not create multiple competing popups.
+
+Do not display rewards before their transactions successfully complete.
+
+Allow students to dismiss celebrations immediately.
+
+Use reduced-motion-compatible celebration alternatives.
+
+Do not replay reward animations as if new rewards were granted when an old activity is reopened.
+
+## 16. Phase 9 persistence and compatibility
+
+Inspect the existing IndexedDB schema before introducing new stores or fields.
+
+Prefer backward-compatible extensions of existing profile, progress, quest, companion, and ownership data where appropriate.
+
+If a migration from schema v4 is necessary:
+
+- Introduce the minimum necessary new schema version.
+- Preserve all existing stores and records.
+- Avoid destructive database resets.
+- Provide sensible defaults for existing profiles.
+- Preserve completed activities and earned rewards.
+- Preserve purchased shop items.
+- Preserve existing companion selections.
+- Update JSON backup and restoration logic.
+- Continue accepting supported v1/v2 backup formats.
+
+If a new backup format is introduced, document its version and migration behavior.
+
+Never overwrite newer profile data silently during import.
+
+Preserve existing import-as-copy and replace-existing conflict resolution.
+
+## 17. Phase 9 automated verification
+
+Add automated tests covering:
+
+- Adventure milestone eligibility.
+- Historical accomplishment recognition.
+- Duplicate milestone prevention.
+- Avatar ownership and equipment validation.
+- Invalid equipment handling.
+- Companion evolution eligibility.
+- Evolution threshold boundaries.
+- Monotonic companion evolution.
+- Companion switching and progress preservation.
+- Cosmetic item ownership.
+- Successful shop purchases.
+- Insufficient coin rejection.
+- Duplicate purchase rejection.
+- Invalid item rejection.
+- Atomic purchase behavior where testable.
+- Profile isolation.
+- Daily quest generation.
+- Weekly quest generation.
+- Quest eligibility filtering.
+- Quest progress tracking.
+- Quest rollover.
+- Unclaimed reward preservation.
+- Duplicate quest reward prevention.
+- Date boundary handling.
+- Backup compatibility.
+- Preservation of existing educational progression.
+- Regression of all previous mathematical activities and reward systems.
+
+Run:
+
+- npm test
+- npm run lint
+- npm run clean
+- npm run build
+
+Require all automated tests to pass.
+
+Update documentation to record Phase 9 completion and v0.9.0.
+
+If version control is available, create a checkpoint:
+
+v0.9.0 - Adventure Features, Companions, Shop and Quests
+
+Do not claim that a checkpoint was created unless it actually exists.
+
+After successful verification, automatically proceed to Phase 10.
+
+---
+
+# PART B — PHASE 10: ADAPTIVE LEARNING AND TARGETED REVISION
+
+Target version: v0.10.0
+
+## 18. Adaptive learning objectives
+
+Build a deterministic personalized learning system that responds to the student's actual educational performance.
+
+The system should help students:
+
+- Identify concepts they understand.
+- Identify concepts requiring additional practice.
+- Receive appropriately challenging questions.
+- Strengthen mathematical foundations.
+- Revisit previously learned concepts.
+- Recover from repeated misunderstandings.
+- Progress at an individual pace.
+- Develop confidence through genuine understanding.
+
+Do not use runtime artificial intelligence, external inference services, or language models.
+
+All calculations must run locally using TypeScript.
+
+Inspect and extend the existing adaptiveDifficulty.ts, skillMastery, conceptMastery, profileRevisionQueue, and computeNextRevisionSchedule implementations.
+
+Do not create competing mastery or revision systems.
+
+## 19. Curriculum concept registry
+
+Create or consolidate a centralized educational concept registry.
+
+Every assessed educational question should be associated with one or more stable concept identifiers.
+
+Cover all implemented Math Mountain stages.
+
+Examples:
+
+Geometry Foundations:
+
+- Angle identification.
+- Complementary angles.
+- Supplementary angles.
+- Vertically opposite angles.
+- Parallel-line angle relationships.
+
+Triangle Classification:
+
+- Side-based classification.
+- Angle-based classification.
+- Combined classifications.
+
+Triangle Properties:
+
+- Interior angle sum.
+- Exterior angle theorem.
+- Triangle inequality.
+- Isosceles triangle properties.
+- Side-angle relationships.
+
+Special Triangle Lines:
+
+- Altitudes.
+- Medians.
+- Midpoints.
+- Angle bisectors.
+- Perpendicular bisectors.
+- Triangle area.
+
+Triangle Centers:
+
+- Centroid.
+- Median ratios.
+- Orthocenter.
+- Circumcenter.
+- Circumcircle.
+- Incenter.
+- Incircle.
+
+Congruence:
+
+- Vertex correspondence.
+- Rigid transformations.
+- SSS.
+- SAS.
+- ASA.
+- AAS.
+- RHS.
+- Insufficient congruence information.
+
+Similarity:
+
+- AA.
+- SAS.
+- SSS.
+- Scale factors.
+- Proportional relationships.
+- Parallel-line applications.
+- Perimeter and area scaling.
+
+Pythagorean Theorem:
+
+- Hypotenuse identification.
+- Missing hypotenuse.
+- Missing leg.
+- Pythagorean converse.
+- Pythagorean triples.
+- Coordinate distances.
+- Practical applications.
+
+Quadrilaterals:
+
+- Shape classifications.
+- Shape hierarchy.
+- Interior angles.
+- Diagonal properties.
+- Area.
+- Perimeter.
+
+Mathematical Proofs:
+
+- Statement and reason matching.
+- Valid theorem selection.
+- Logical dependencies.
+- Congruence proofs.
+- Similarity proofs.
+- Quadrilateral proofs.
+- Independent mathematical reasoning.
+
+Each concept should include:
+
+- Stable identifier.
+- Display name.
+- Description.
+- Related curriculum stage.
+- Prerequisite concept identifiers.
+- Available educational activities.
+- Compatible question generators.
+- Supported difficulty tiers.
+
+Reuse existing identifiers wherever possible.
+
+Do not discard existing mastery records by renaming their concept identifiers.
+
+## 20. Educational performance events
+
+Extend existing activity and question result recording to support meaningful adaptive decisions.
+
+Record appropriate educational evidence, including:
+
+- Student profile identifier.
+- Curriculum stage identifier.
+- Activity identifier.
+- Question identifier.
+- Concept identifiers.
+- Difficulty level.
+- First-attempt correctness.
+- Final correctness.
+- Number of attempts.
+- Educational hints used.
+- Whether a worked solution was displayed.
+- Whether the answer was independently demonstrated.
+- Whether the activity was abandoned or paused.
+- Completion timestamp.
+- Stable event identifier.
+
+Record response time only if it has a legitimate documented educational purpose.
+
+Do not use reading speed, interaction speed, movement breaks, text-to-speech, keyboard navigation, accessibility preferences, or disability-related accommodations as evidence of weak mathematical ability.
+
+Do not penalize slower learners.
+
+Do not classify paused, skipped, or abandoned questions as incorrect unless the student explicitly submitted an incorrect answer.
+
+Avoid collecting unnecessary personal information.
+
+Keep performance data local and profile-specific.
+
+Prevent duplicate educational evidence caused by refreshes, repeated submissions, and session restoration.
+
+## 21. Concept mastery engine
+
+Extend the existing mastery engine.
+
+Maintain a mastery estimate for individual mathematical concepts rather than relying only on overall XP or stage completion.
+
+Use a bounded internal mastery score, such as 0–100, or preserve the existing scale if already suitable.
+
+Track evidence count and confidence separately from the mastery estimate.
+
+A newly encountered concept must not be considered mastered after a single successful answer.
+
+Distinguish between:
+
+- No evidence yet.
+- Initial exposure.
+- Developing understanding.
+- Consistent understanding.
+- Demonstrated mastery.
+
+A suggested internal classification is:
+
+- Unassessed: insufficient evidence.
+- Needs Practice: below 40.
+- Developing: 40–69.
+- Proficient: 70–84.
+- Mastered: 85–100 with sufficient independent evidence.
+
+These thresholds are suggested engineering defaults, not clinically or scientifically validated classifications.
+
+Reuse existing mastery categories if already established and compatible.
+
+Keep thresholds, evidence requirements, and update weights in a centralized configuration.
+
+The algorithm must:
+
+- Increase mastery following successful demonstrated understanding.
+- Treat independent correct answers as stronger evidence than heavily assisted answers.
+- Recognize successful assisted practice as meaningful learning.
+- Respond gradually to repeated misconceptions.
+- Avoid dramatic mastery changes from one isolated mistake.
+- Bound scores within the valid range.
+- Avoid overcounting repeated attempts at the same identical question.
+- Distinguish passive lesson viewing from assessed performance.
+- Preserve earned educational achievements even when recent mastery estimates change.
+
+Do not present internal estimates as formal academic grades, diagnoses, or fixed measures of intelligence.
+
+## 22. Mastery evidence quality
+
+Design an explicit evidence-weighting system.
+
+Examples of different evidence strength:
+
+Strong evidence:
+
+- Independently correct answer.
+- Successful unfamiliar problem.
+- Independently validated geometric construction.
+- Complete valid mathematical proof.
+- Successful spaced-revision question after an appropriate interval.
+
+Moderate evidence:
+
+- Correct answer after a conceptual hint.
+- Successful guided practice.
+- Correct multi-step solution after a minor correction.
+
+Limited evidence:
+
+- Correct answer after extensive assistance.
+- Repeated success on an identical question.
+- Completing a highly scaffolded activity.
+
+No independent mastery evidence:
+
+- Merely opening an activity.
+- Passive diagram manipulation without an assessed task.
+- Viewing an automatically generated answer.
+- Displaying a worked solution.
+- Random or invalid submissions.
+
+Accessibility tools must not reduce evidence strength.
+
+Using text-to-speech, enlarged text, keyboard controls, reduced motion, or movement breaks is not mathematical assistance.
+
+Hints should provide learning support without deducting earned rewards.
+
+If a student views the complete solution, offer a new equivalent problem before recording independent mastery evidence.
+
+## 23. Adaptive difficulty engine
+
+Extend the existing Beginner, Intermediate, and Advanced difficulty architecture.
+
+Support two student-selectable modes:
+
+A. Adaptive Practice
+
+The system recommends or selects difficulty based on recent concept-specific performance.
+
+B. Manual Practice
+
+The student chooses the difficulty tier directly.
+
+Adaptive mode must not remove student control.
+
+The student should always be able to request easier practice, maintain the current difficulty, or attempt harder practice where prerequisites allow.
+
+Use a deterministic, documented rolling evidence algorithm.
+
+Suggested initial behavior:
+
+- Increase difficulty after several consistent independently correct responses.
+- Maintain difficulty when recent performance is mixed.
+- Recommend simpler practice after repeated misconceptions.
+- Require enough evidence before changing difficulty.
+- Use a cooldown or hysteresis rule to prevent rapid difficulty oscillation.
+- Change difficulty between questions or activity sessions, not in the middle of a question.
+- Change by no more than one tier at a time.
+
+Use existing adaptive difficulty rules if they already satisfy these requirements.
+
+Do not adapt based on assumed diagnoses or comfort presets.
+
+ADHD-friendly and dyslexia-friendly presets should control presentation and accessibility, not automatically lower educational expectations.
+
+## 24. Adaptive question selection
+
+Create a reusable deterministic question selection layer.
+
+Select appropriate existing question generators based on:
+
+- Current curriculum stage.
+- Target mathematical concept.
+- Demonstrated concept mastery.
+- Recent misconceptions.
+- Selected or recommended difficulty.
+- Previously encountered questions.
+- Available educational prerequisites.
+- Revision schedule.
+
+Avoid repeatedly presenting the exact same problem when equivalent variations exist.
+
+Use existing deterministic question generation seeds.
+
+Ensure reproducible activity sessions after refresh.
+
+Do not change the educational objective while adapting difficulty.
+
+Only select mathematically validated questions.
+
+Do not select unimplemented activities or locked curriculum content.
+
+Do not reduce the difficulty of an independent assessment after it has started in a way that changes its completion standard.
+
+Adaptive practice and formal curriculum assessment must remain distinguishable.
+
+## 25. Misconception tracking
+
+Introduce or extend concept-specific misconception identifiers.
+
+Examples:
+
+- Confusing acute and obtuse angles.
+- Confusing complementary and supplementary angles.
+- Misidentifying the hypotenuse.
+- Applying Pythagoras to a non-right triangle.
+- Confusing medians with altitudes.
+- Confusing the incenter with the circumcenter.
+- Using the wrong corresponding sides.
+- Applying SAS with a non-included angle.
+- Confusing congruence with similarity.
+- Reversing the scale factor.
+- Assuming area scales linearly.
+- Confusing an inclined side with perpendicular height.
+- Treating equal diagonals alone as sufficient to establish a rectangle.
+- Assuming a fact from diagram appearance.
+- Using a theorem without its required premises.
+
+Use deterministic answer analysis where the student's submitted response provides sufficient evidence.
+
+Do not assign unsupported misconception labels.
+
+A single generic incorrect answer does not always identify the underlying misconception.
+
+Track repeated patterns when supported by actual responses.
+
+Use misconception records to recommend:
+
+- A concise explanatory lesson.
+- A relevant interactive laboratory.
+- A guided practice question.
+- An alternative worked example.
+- A targeted revision exercise.
+
+Avoid displaying discouraging labels to students.
+
+Use supportive language such as Let's practice this relationship again.
+
+## 26. Personalized learning recommendations
+
+Implement a centralized recommendation engine.
+
+Recommendations should prioritize:
+
+1. Resuming an unfinished educational activity.
+2. Reviewing a prerequisite concept requiring support.
+3. Completing an appropriately scheduled revision activity.
+4. Practicing a recently misunderstood concept.
+5. Continuing normal curriculum progression.
+6. Attempting a suitable additional challenge.
+
+Allow students to choose another activity rather than forcing the recommendation.
+
+Every recommendation must contain:
+
+- Stable recommendation identifier.
+- Educational concept.
+- Reason for recommendation.
+- Appropriate activity destination.
+- Suggested difficulty.
+- Estimated task length, where practical.
+- Availability status.
+
+Use transparent student-friendly explanations.
+
+Examples:
+
+- Practice corresponding sides before your next similarity challenge.
+- You did well with triangle angles. Try an intermediate problem.
+- Review the Pythagorean theorem to strengthen your understanding.
+- Continue your unfinished geometric construction.
+
+Never recommend activities requiring unavailable curriculum content.
+
+Never fabricate performance evidence.
+
+Provide a clear default recommendation for new profiles without learning history.
+
+## 27. Personalized Learning Path interface
+
+Create a dedicated My Learning Path page or equivalent integrated interface.
+
+Display:
+
+- Continue Learning.
+- Recommended next activity.
+- Concepts ready for revision.
+- Recently practiced concepts.
+- Areas of demonstrated strength.
+- Concepts that could benefit from more practice.
+- Available curriculum stages.
+- Optional stretch challenges.
+
+Use real student-specific performance data.
+
+Present learning information in supportive, understandable language.
+
+Avoid public rankings and comparisons with other students.
+
+Avoid implying that a student is behind or failing because of their learning pace.
+
+Do not expose overly complex internal adaptive metrics in the main student interface.
+
+Provide optional expandable details for students who want to understand a recommendation.
+
+Preserve Focus Mode and all accessibility settings.
+
+## 28. Spaced revision scheduler
+
+Inspect the existing computeNextRevisionSchedule implementation and profileRevisionQueue store.
+
+Extend them into a complete functional spaced-revision system.
+
+Do not create duplicate scheduling infrastructure.
+
+Use deterministic review intervals based on demonstrated recall.
+
+If the existing scheduler is incomplete, a possible initial interval ladder is:
+
+- 1 day.
+- 3 days.
+- 7 days.
+- 14 days.
+- 30 days.
+- 60 days.
+
+These are configurable educational scheduling defaults, not a claim of an individually optimized or clinically validated memory model.
+
+After successful independent recall, gradually increase the review interval.
+
+After a misconception or incorrect answer, schedule an appropriately earlier review.
+
+After heavily assisted success, retain or modestly increase the interval based on the available evidence.
+
+Avoid extreme schedule changes from one isolated answer.
+
+Review scheduling must be independent for each concept and each student.
+
+Store:
+
+- Concept identifier.
+- Last reviewed date.
+- Next recommended review date.
+- Current interval.
+- Successful review count.
+- Recent review performance.
+- Relevant misconception identifiers.
+- Associated activity destination.
+
+Handle local date boundaries, time-zone changes, and backup restoration safely.
+
+Use injectable clocks or explicit date inputs for deterministic testing.
+
+Do not require daily attendance.
+
+Do not reset mastery or deduct rewards if a student misses a recommended review date.
+
+## 29. Revision priority engine
+
+Create a deterministic prioritization system for available revision activities.
+
+Consider:
+
+- Whether a concept is due for revision.
+- How long it has been since the last review.
+- Current mastery evidence.
+- Repeated misconceptions.
+- Importance as a prerequisite for upcoming content.
+- Recent unsuccessful attempts.
+- Available curriculum stages.
+- Whether a revision activity is already in progress.
+
+Use a documented priority calculation.
+
+Avoid overwhelming students with accumulated overdue work.
+
+Offer a small manageable set of recommended activities.
+
+Allow students to choose the number of revision questions or a short session length.
+
+Do not automatically generate an excessive backlog for students returning after a long absence.
+
+Do not use guilt-inducing language for overdue activities.
+
+## 30. Revision Camp
+
+Create a playable Revision Camp or equivalent dedicated educational interface.
+
+This is not merely a dashboard.
+
+Students must be able to launch real targeted-revision activities directly from it.
+
+Include:
+
+- Recommended revision session.
+- Concept-specific revision.
+- Mixed-concept review.
+- Previously misunderstood concepts.
+- Optional challenging review.
+- Review completion summary.
+
+Provide three session sizes, subject to available content:
+
+- Quick Review: approximately 3 questions.
+- Standard Review: approximately 5 questions.
+- Extended Review: approximately 10 questions.
+
+These sizes are configurable and must not prevent students from pausing earlier.
+
+Allow students to choose their session size.
+
+Reuse existing question generators from all implemented Math Mountain stages.
+
+Do not rebuild separate versions of the mathematical engines.
+
+## 31. Revision activity flow
+
+Each revision session should follow this structure:
+
+1. Explain the selected learning objective.
+2. Present one mathematically valid question.
+3. Receive the student's answer.
+4. Validate the answer using the existing mathematical engine.
+5. Provide explanatory feedback.
+6. Offer optional progressive hints.
+7. Update concept mastery using valid evidence.
+8. Select the next suitable revision question.
+9. Update the spaced-revision schedule.
+10. Present a concise session summary.
+
+When a student struggles with a concept, offer a related lesson or interactive laboratory.
+
+When a student succeeds consistently, provide appropriately more challenging variations.
+
+Use interactive construction and structured proof activities where suitable.
+
+Do not reduce every revision exercise to multiple-choice questions.
+
+Reuse existing question renderers and activity components.
+
+Preserve mathematical accuracy and accessibility.
+
+## 32. Revision rewards
+
+Integrate Revision Camp with the existing centralized reward engine.
+
+Reuse:
+
+- ActivityCompletionEvent.
+- useStudentStore.recordActivityCompletion.
+- REWARD_CONFIG.
+- Existing targeted-revision reward configuration.
+- Existing daily revision reward caps.
+- Achievement engine.
+- Quest engine.
+- Concept mastery tracking.
+- Learning history.
+
+Do not create a separate reward economy.
+
+Preserve existing targeted revision reward limits.
+
+Prevent repeated review of the same question from generating unlimited rewards.
+
+Students must remain free to continue practicing after reaching a virtual reward cap.
+
+Learning and mastery evidence must continue to be recorded even when no additional virtual rewards are available.
+
+Review completion must require valid educational participation.
+
+Do not reward merely opening Revision Camp or viewing answers.
+
+Do not award first-time curriculum completion rewards for reviewing previously completed activities.
+
+Integrate relevant existing achievements, including ach-persistence-champion where its actual definition is satisfied.
+
+Do not alter achievement requirements unnecessarily.
+
+## 33. Learning summary and mastery map
+
+Create a student-friendly concept mastery map.
+
+Display mathematical concepts grouped by their existing curriculum stages.
+
+Use accessible status indicators such as:
+
+- Not explored.
+- Currently learning.
+- Ready for more practice.
+- Well understood.
+- Demonstrated mastery.
+
+Allow students to select a concept and view:
+
+- A short description.
+- Related educational activities.
+- Recent learning history.
+- Suggested practice.
+- Next recommended revision.
+
+Use labels and icons in addition to colors.
+
+Do not present estimated mastery as a definitive school grade.
+
+Display limited-evidence states honestly.
+
+Use the existing Math Mountain structure rather than creating a competing curriculum.
+
+Do not expand the full Educator Dashboard during this phase. That is reserved for Phase 12.
+
+However, structure and expose appropriate local analytics data so Phase 12 can reuse it.
+
+## 34. Adaptive settings
+
+Extend SettingsPage with clearly explained adaptive learning preferences.
+
+Include options such as:
+
+- Enable or disable automatic difficulty recommendations.
+- Adaptive or manual practice mode.
+- Preferred default difficulty.
+- Preferred revision session size.
+- Show or hide revision recommendations.
+- Enable or disable optional companion learning suggestions.
+
+Provide sensible defaults.
+
+Allow settings to be changed at any time.
+
+Turning off adaptive recommendations must not delete mastery records, completed activities, or revision history.
+
+Students must retain access to all previously unlocked educational content.
+
+Do not automatically disable accessibility features when adaptive settings change.
+
+## 35. Persistent adaptive and revision sessions
+
+Extend existing activity session persistence to record:
+
+- Revision session identifier.
+- Selected mathematical concepts.
+- Current question.
+- Question generation seed.
+- Current difficulty.
+- Adaptive difficulty state.
+- Previously submitted answers.
+- Hint usage.
+- Completed revision objectives.
+- Current mastery evidence.
+- Pending completion events.
+- Revision session progress.
+- Relevant construction or proof state.
+
+Allow students to pause, exit, refresh, and resume.
+
+Ensure Continue Learning resolves valid revision destinations.
+
+Do not regenerate a different question after refreshing an unfinished question.
+
+Prevent duplicate mastery evidence and duplicate rewards after session restoration.
+
+Maintain strict isolation between student profiles.
+
+## 36. Phase 10 data integrity
+
+Use existing IndexedDB architecture and atomic transaction patterns.
+
+Where appropriate, commit related educational changes consistently:
+
+- Validated question result.
+- Concept mastery evidence.
+- Revision schedule update.
+- Learning history.
+- Quest progress.
+- Activity completion event.
+- Applicable reward updates.
+
+Prevent duplicated evidence when the same event identifier is submitted repeatedly.
+
+If a storage transaction fails, preserve a recoverable session rather than silently presenting a successful save.
+
+Maintain the existing in-memory fallback behavior.
+
+Clearly communicate when persistence is temporarily unavailable.
+
+If schema changes are necessary, preserve all older supported data and JSON backup formats.
+
+Do not reset or recompute existing historical mastery records destructively.
+
+Backfill new fields using known existing evidence or mark them as unknown.
+
+Never invent historical student performance.
+
+---
+
+# PART C — SHARED ACCESSIBILITY, PRIVACY AND EDUCATIONAL REQUIREMENTS
+
+## 37. ADHD-friendly and dyslexia-friendly design
+
+Preserve all existing accessibility features.
+
+Include:
+
+- Soft Light theme.
+- Warm Paper theme.
+- Calm Dark theme.
+- Atkinson Hyperlegible font.
+- Adjustable typography.
+- Adjustable letter spacing.
+- Adjustable word spacing.
+- Adjustable line spacing.
+- Browser-native text-to-speech.
+- Focus Mode.
+- Reduced motion.
+- Optional movement breaks.
+- Keyboard navigation.
+- Visible focus indicators.
+- Touch-friendly controls.
+
+Every new feature must remain usable with enlarged typography and keyboard-only navigation.
+
+Use:
+
+- Short instructions.
+- Clear visual hierarchy.
+- One primary educational task at a time.
+- Predictable navigation.
+- Accessible progress indicators.
+- Consistent feedback.
+- Optional rather than mandatory animations.
+- Accessible alternatives to drag-and-drop interactions.
+
+Shop, quests, companions, collection features, and celebrations must not distract from the active educational task.
+
+Focus Mode should reduce decorative adventure elements while preserving all essential functionality.
+
+Do not require timers, uninterrupted attendance, speed-based performance, or stressful competition.
+
+## 38. Healthy gamification
+
+Use gamification to support learning rather than maximize screen time.
+
+Do not implement:
+
+- Real-money purchases.
+- Loot boxes.
+- Gambling mechanics.
+- Artificial purchase deadlines.
+- Streak-loss penalties.
+- Lost lives.
+- Mandatory timers.
+- Forced notifications.
+- Guilt-based companion messages.
+- Public leaderboards.
+- Energy systems that restrict educational access.
+- Paid educational hints.
+- Competitive comparisons between student profiles.
+
+Reward genuine educational accomplishments.
+
+Do not make cosmetics or quests prerequisites for essential learning.
+
+A student must be able to ignore the entire cosmetic economy and still complete the educational curriculum.
+
+## 39. Privacy
+
+Keep all student information local.
+
+Collect only information genuinely necessary for educational functionality.
+
+Do not introduce:
+
+- Student email requirements.
+- Real-name requirements.
+- External tracking.
+- Analytics SDKs.
+- Advertising identifiers.
+- Behavioral telemetry sent to external services.
+- Backend accounts.
+- Cloud synchronization.
+
+Use nicknames and existing local profiles.
+
+Do not infer medical diagnoses, intelligence, disability status, or psychological characteristics from educational performance.
+
+Describe the adaptive system as educational personalization, not a diagnostic or clinical assessment tool.
+
+## 40. Visual design restrictions
+
+Preserve SummitQuest's current visual identity and reusable design components.
+
+Use original lightweight SVG artwork for avatars, companion evolution, shop items, badges, and collections.
+
+Do not generate or introduce externally hosted images that require internet access.
+
+Do not perform the comprehensive Phase 13 visual redesign.
+
+Prioritize:
+
+- Functional systems.
+- Reusable artwork.
+- Accessible interfaces.
+- Reliable persistence.
+- Correct educational adaptation.
+- Responsive layouts.
+
+## 41. Application architecture
+
+Keep new systems modular.
+
+Separate:
+
+- Avatar rendering.
+- Companion definitions.
+- Companion evolution calculations.
+- Cosmetic inventory management.
+- Shop transaction validation.
+- Quest scheduling.
+- Quest eligibility.
+- Adventure milestones.
+- Concept registry.
+- Mastery calculations.
+- Adaptive difficulty.
+- Question selection.
+- Misconception tracking.
+- Learning recommendations.
+- Revision scheduling.
+- Revision session management.
+- Educational evidence recording.
+- Persistent storage.
+- Reward integration.
+
+Use pure deterministic TypeScript functions wherever practical.
+
+Centralize configuration values rather than scattering hardcoded thresholds throughout UI components.
+
+Preserve existing stage-level lazy loading.
+
+Lazy-load larger new interfaces where practical.
+
+Do not unnecessarily increase the initial JavaScript bundle.
+
+Document bundle changes and preserve existing optimization work for Phase 14.
+
+---
+
+# PART D — AUTOMATED TESTING AND FINAL VERIFICATION
+
+## 42. Adaptive learning automated tests
+
+Add tests covering:
+
+- Concept identifier validation.
+- Mastery initialization.
+- Insufficient evidence states.
+- Correct-answer mastery improvement.
+- Assisted practice evidence.
+- Repeated incorrect-answer handling.
+- Score bounds.
+- Confidence and evidence-count calculations.
+- Repeated identical question handling.
+- Duplicate performance event prevention.
+- Accessibility tools not reducing mastery evidence.
+- Paused questions not counting as incorrect.
+- Worked solutions not counting as independent mastery.
+- Difficulty increases after sufficient success.
+- Difficulty decreases after sufficient evidence of difficulty.
+- Stable difficulty during mixed performance.
+- Prevention of rapid difficulty oscillation.
+- Manual difficulty overrides.
+- Valid question selection.
+- Prerequisite enforcement.
+- Locked concept exclusion.
+- Deterministic question generation.
+- Misconception detection where sufficient evidence exists.
+- Personalized recommendation prioritization.
+- New-profile recommendation defaults.
+- Profile isolation.
+
+Use synthetic student performance histories to validate the algorithm.
+
+## 43. Spaced revision automated tests
+
+Add tests covering:
+
+- Initial review scheduling.
+- Successful independent recall.
+- Assisted review.
+- Incorrect recall.
+- Review interval increases.
+- Review interval reductions.
+- Maximum and minimum interval bounds.
+- Due-date calculations.
+- Time-zone and calendar boundaries.
+- Returning after a long absence.
+- Review priority calculation.
+- Prevention of excessive revision backlogs.
+- Quick, standard, and extended review session construction.
+- Revision question validity.
+- Mixed-concept review.
+- Revision session persistence where testable.
+- Session restoration.
+- Duplicate evidence prevention.
+- Duplicate reward prevention.
+- Targeted revision reward caps.
+- Learning after reward caps are reached.
+- Quest and achievement integration.
+- Profile isolation.
+- Backup and restoration compatibility.
+
+## 44. Required behavioral test scenarios
+
+Include explicit test scenarios representing different learning patterns.
+
+Scenario A — Consistent success
+
+A student repeatedly answers unfamiliar beginner-level questions correctly and independently.
+
+Expected:
+
+- Mastery increases.
+- Confidence increases.
+- Intermediate practice is recommended after sufficient evidence.
+- The difficulty does not jump directly to Advanced.
+
+Scenario B — Repeated misconceptions
+
+A student repeatedly confuses the hypotenuse and a triangle leg.
+
+Expected:
+
+- The appropriate misconception is recorded when supported by actual answers.
+- Relevant guided practice is recommended.
+- Difficulty adjustments occur gradually.
+- No earned XP or coins are deducted.
+
+Scenario C — Accessibility usage
+
+Two students provide equivalent mathematical answers, but one uses text-to-speech, enlarged typography, and movement breaks.
+
+Expected:
+
+- Equivalent mathematical evidence is recorded.
+- Accessibility usage does not lower mastery or difficulty recommendations.
+
+Scenario D — Isolated error
+
+A student with consistent demonstrated mastery submits one incorrect answer.
+
+Expected:
+
+- The mastery estimate responds proportionately.
+- The student is not immediately downgraded dramatically.
+- Previously earned achievements remain unchanged.
+
+Scenario E — Return after a break
+
+A student returns after several weeks.
+
+Expected:
+
+- Existing mastery and progress remain intact.
+- A manageable revision session is recommended.
+- No attendance penalty or excessive required backlog is created.
+
+Scenario F — Duplicate submission
+
+The same validated performance event is submitted twice.
+
+Expected:
+
+- Mastery evidence is counted once.
+- Rewards are counted once.
+- Revision scheduling is updated once.
+
+Scenario G — Manual difficulty selection
+
+A student selects Beginner despite a higher adaptive recommendation.
+
+Expected:
+
+- The manual choice is respected.
+- Existing mastery is not deleted.
+- No penalty is applied.
+
+Scenario H — Fully assisted answer
+
+A student views a complete worked solution and reproduces it.
+
+Expected:
+
+- The experience may count as learning exposure.
+- It does not count as independent mastery.
+- An equivalent new question can be offered.
+
+Scenario I — Existing completed profile
+
+A profile has already completed all 12 Math Mountain stages before upgrading.
+
+Expected:
+
+- All previous stage completions and earned rewards remain intact.
+- Historical milestones are recognized.
+- The student receives appropriate revision recommendations without being forced to repeat the curriculum.
+
+Scenario J — Shop transaction
+
+A student attempts to purchase the same cosmetic item rapidly twice.
+
+Expected:
+
+- Only one successful purchase occurs.
+- The correct amount of coins is deducted.
+- Ownership is recorded once.
+
+## 45. Comprehensive regression testing
+
+Verify all existing functionality:
+
+- Student onboarding.
+- Multi-profile management.
+- Profile isolation.
+- Accessibility settings.
+- All existing themes.
+- Math Mountain curriculum.
+- All 12 educational stages.
+- All mathematical engines.
+- Geometric construction activities.
+- Proof Builder.
+- Stage-specific Boss Battles.
+- Final Summit Boss.
+- Completion certificates.
+- Educational prerequisites.
+- Continue Learning.
+- Rewards.
+- Achievements.
+- Existing quests.
+- Existing shop purchases.
+- Existing companion selections.
+- IndexedDB persistence.
+- JSON export and import.
+- Activity pause and resume.
+
+Verify that no new adventure or adaptive feature interferes with previously implemented educational content.
+
+Preserve existing test coverage.
+
+Do not delete, skip, or weaken existing tests merely to obtain passing results.
+
+## 46. Final automated verification
+
+Run:
+
+npm test
+
+npm run lint
+
+npm run clean
+
+npm run build
+
+Require all automated tests to pass.
+
+Report:
+
+- Initial test count.
+- Tests added during Phase 9.
+- Tests added during Phase 10.
+- Final passing test count.
+- Failed tests.
+- Skipped tests.
+- Number of test suites.
+- TypeScript verification results.
+- Production build results.
+- Initial and final bundle sizes.
+- Storage schema version.
+- JSON backup format version.
+
+Execute browser interaction tests if available.
+
+Do not claim that browser interactions, keyboard behavior, touch controls, or IndexedDB reload persistence have been tested unless those tests actually occurred.
+
+Maintain a clear distinction between automated unit verification and outstanding manual browser verification.
+
+## 47. Production bundle audit
+
+Inspect the entire production dist directory.
+
+Verify exclusion of:
+
+- DevProgressionHarness.
+- Simulated activity controls.
+- Development sandbox code.
+- jsxDEV.
+- Runtime AI SDKs.
+- Gemini API references.
+- API keys.
+- Backend dependencies.
+- External tracking scripts.
+- Pasted development prompts.
+- Unnecessary workspace artifacts.
+
+Preserve legitimate development-mode tools and their production exclusion.
+
+Verify that all new artwork is stored locally or generated through client-side SVG components.
+
+Preserve static website hosting compatibility.
+
+---
+
+# PART E — DOCUMENTATION AND CHECKPOINTS
+
+## 48. Documentation
+
+Update:
+
+- PROJECT_SPEC.md
+- DEVELOPMENT_RULES.md
+- PROGRESS.md
+- CHANGELOG.md
+- TESTING.md
+
+Document Phase 9 and Phase 10 separately.
+
+Include:
+
+- Adventure milestones.
+- Avatar customization.
+- Companion evolution rules.
+- Companion accessories.
+- Shop categories and item catalog.
+- Shop transaction architecture.
+- Quest scheduling and eligibility.
+- Collection functionality.
+- Concept registry.
+- Mastery update algorithm.
+- Mastery thresholds.
+- Evidence weighting.
+- Adaptive difficulty rules.
+- Misconception tracking.
+- Recommendation priority rules.
+- Spaced-revision algorithm.
+- Revision interval configuration.
+- Revision Camp activities.
+- Reward integration.
+- Persistence changes.
+- Backup migrations.
+- Modified and newly created files.
+- Actual automated test results.
+- Outstanding manual testing.
+- Known limitations.
+
+Clearly distinguish configurable engineering defaults from scientifically validated educational models.
+
+Set the final documented version to v0.10.0 only if both phases are genuinely complete and final automated verification passes.
+
+## 49. Preserve the authoritative roadmap
+
+The development roadmap after this combined implementation must remain:
+
+- Phases 1–8: Application foundation and complete Math Mountain curriculum.
+- Phase 9: Adventure Features, Shop, Quests, Customization, and Companion Evolution.
+- Phase 10: Adaptive Learning and Targeted Revision.
+- Phase 11: Additional Educational Worlds.
+- Phase 12: Expanded Educator Dashboard.
+- Phase 13: Comprehensive Visual Redesign and Graphical Polish.
+- Phase 14: Final Testing, Optimization, and PWA.
+- Phase 15: Free Static Website Deployment.
+
+Do not confuse development phase numbering with educational curriculum stage numbering.
+
+## 50. Final implementation report
+
+Provide a structured final report containing:
+
+A. Initial repository verification.
+
+B. Phase 9 implementation results.
+
+C. Companion evolution forms and actual unlock requirements.
+
+D. Avatar customization and shop catalog.
+
+E. Quest and milestone implementation.
+
+F. Phase 10 implementation results.
+
+G. Concept registry coverage across Math Mountain.
+
+H. Exact mastery update algorithm and configuration values.
+
+I. Adaptive difficulty algorithm and configuration values.
+
+J. Spaced-revision interval rules.
+
+K. Revision Camp functionality.
+
+L. Example adaptive decisions using synthetic student performance histories.
+
+M. Reward and achievement integration.
+
+N. Storage and backup compatibility.
+
+O. Actual automated test results.
+
+P. Production build and bundle audit.
+
+Q. Outstanding manual browser tests.
+
+R. Known bugs and limitations.
+
+S. Actual final project version.
+
+T. Next development phase: Phase 11 — Additional Educational Worlds.
+
+## 51. Checkpoints and interruption recovery
+
+Because previous AI Studio sessions have been interrupted by usage limits, update PROGRESS.md throughout implementation rather than only at the end.
+
+Maintain a record of:
+
+- Last successfully completed phase.
+- Current incomplete implementation.
+- Completed components.
+- Modified files.
+- Newly created files.
+- Remaining components.
+- Actual automated test results.
+- Outstanding errors.
+- Exact next implementation tasks.
+
+Create implementation checkpoints whenever supported.
+
+Suggested names:
+
+v0.9.0 - Adventure Features, Companions, Shop and Quests
+
+v0.10.0 - Adaptive Learning, Mastery and Spaced Revision
+
+Do not claim that commits or snapshots were created unless they actually exist.
+
+Ensure another development session can resume without repeating completed work.
+
+## 52. Scope restrictions
+
+Complete only Phase 9 and Phase 10.
+
+Do not implement:
+
+- Sound Island educational activities.
+- Word Forest educational activities.
+- Memory Valley educational activities.
+- Story Kingdom educational activities.
+- Focus City educational activities.
+- The full expanded Educator Dashboard.
+- Comprehensive visual redesign.
+- Full PWA functionality.
+- Final deployment.
+
+These remain reserved for Phases 11–15.
+
+Do not proceed to Phase 11.
+
+The objective is a stable, fully integrated, automatically verified v0.10.0 release with functional adventure systems, meaningful cosmetic progression, personalized mathematical learning, and playable targeted spaced revision.
+
+Begin implementation now.

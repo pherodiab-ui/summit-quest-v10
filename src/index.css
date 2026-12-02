@@ -1,0 +1,296 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Soft Light Theme: Cool alpine slate canvas, crisp cards, cobalt + gold expedition accents */
+  --bg-canvas: #f3f6fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #e9eff8;
+  --bg-adventure-hero: linear-gradient(135deg, #eef4ff 0%, #f8faff 55%, #f0f9f5 100%);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #52627a;
+  --border-subtle: #dbe4f0;
+  --border-strong: #bac7db;
+  --shadow-surface: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+  --shadow-elevated: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-primary-ink: #ffffff;
+  --accent-soft: #e8f0fe;
+  --accent-gold: #b45309;
+  --accent-gold-soft: #fef3c7;
+  --accent-emerald: #047857;
+  --accent-emerald-soft: #d1fae5;
+
+  /* World-Specific Expedition Palette Tokens */
+  --world-math: #1d4ed8;
+  --world-sound: #0f766e;
+  --world-word: #15803d;
+  --world-memory: #6d28d9;
+  --world-story: #b45309;
+  --world-focus: #0369a1;
+
+  --font-display: 'Outfit', 'Lexend', system-ui, -apple-system, sans-serif;
+  --font-body: 'Lexend', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --base-font-size: 16px;
+  --body-letter-spacing: 0em;
+  --body-word-spacing: 0em;
+  --body-line-height: 1.6;
+}
+
+html.theme-warm-paper {
+  /* Warm Paper Theme: Reduced glare parchment palette tailored for long reading & dyslexia comfort */
+  --bg-canvas: #f4eee1;
+  --bg-surface: #fcf8ee;
+  --bg-elevated: #fffcf5;
+  --bg-subtle: #eae1cf;
+  --bg-adventure-hero: linear-gradient(135deg, #f7f0df 0%, #fcf8ee 55%, #eef3ea 100%);
+  --text-primary: #1c1917;
+  --text-secondary: #3f3a34;
+  --text-muted: #575049;
+  --border-subtle: #dfd4be;
+  --border-strong: #c6b89d;
+  --shadow-surface: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 12px rgba(28, 25, 23, 0.03);
+  --shadow-elevated: 0 8px 24px rgba(28, 25, 23, 0.08);
+  --accent-primary: #1e40af;
+  --accent-primary-hover: #1e3a8a;
+  --accent-primary-ink: #ffffff;
+  --accent-soft: #e7ecf9;
+  --accent-gold: #92400e;
+  --accent-gold-soft: #fde68a;
+  --accent-emerald: #065f46;
+  --accent-emerald-soft: #d1fae5;
+}
+
+html.dark {
+  /* Calm Dark Theme: Low-glare twilight navy canvas, readable slate surfaces, optically balanced accents */
+  --bg-canvas: #09101f;
+  --bg-surface: #111b30;
+  --bg-elevated: #17233d;
+  --bg-subtle: #1a2744;
+  --bg-adventure-hero: linear-gradient(135deg, #13203b 0%, #111b30 58%, #10242c 100%);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #233352;
+  --border-strong: #354b73;
+  --shadow-surface: 0 1px 3px rgba(0, 0, 0, 0.28), 0 6px 18px rgba(0, 0, 0, 0.22);
+  --shadow-elevated: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --accent-primary-ink: #ffffff;
+  --accent-soft: #17284d;
+  --accent-gold: #f59e0b;
+  --accent-gold-soft: rgba(245, 158, 11, 0.16);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.14);
+}
+
+html.dyslexia-font {
+  --font-body: 'Atkinson Hyperlegible', 'Lexend', Verdana, system-ui, sans-serif;
+}
+
+html {
+  font-size: var(--base-font-size);
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  letter-spacing: var(--body-letter-spacing);
+  word-spacing: var(--body-word-spacing);
+  line-height: var(--body-line-height);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Adventure Mode vs Calm Learning Mode structural surfaces */
+.sq-adventure-surface {
+  background: var(--bg-adventure-hero);
+  box-shadow: var(--shadow-surface);
+}
+
+.sq-surface-elevated {
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.sq-learning-workspace {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-surface);
+}
+
+/* Topographic subtle grid pattern strictly for Adventure Mode panels (auto-suppressed in Focus Mode) */
+.sq-topo-backdrop {
+  background-image: radial-gradient(color-mix(in srgb, var(--accent-primary) 11%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+html.calm-focus .sq-topo-backdrop,
+html.calm-adventure .sq-topo-backdrop {
+  background-image: none;
+}
+
+html.calm-focus .sq-adventure-surface {
+  background: var(--bg-surface);
+}
+
+/* Focus mode reduces peripheral visual noise */
+html.calm-focus .focus-hide {
+  display: none;
+}
+
+/* Focus rings for keyboard and switch-access navigation */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sq-map-node,
+.sq-map-node:focus,
+.sq-map-node:focus-visible {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sq-map-node .sq-node-focus-ring {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.sq-map-node:focus-visible .sq-node-focus-ring {
+  opacity: 1;
+}
+
+#main-content:focus,
+#main-content:focus-visible {
+  outline: none;
+}
+
+.sq-map-node .sq-node-hover-ring {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.sq-map-node:hover .sq-node-hover-ring {
+  opacity: 0.7;
+}
+
+.sq-progress-ring-arc {
+  transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sqRouteEnter {
+  from {
+    opacity: 0.88;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sq-route-enter {
+  animation: sqRouteEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Motion discipline */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  html.dark,
+  html.theme-warm-paper {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    --bg-canvas: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --border-subtle: #cbd5e1;
+    --border-strong: #94a3b8;
+    font-size: 11pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-report-surface {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  table,
+  tr,
+  td,
+  th {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

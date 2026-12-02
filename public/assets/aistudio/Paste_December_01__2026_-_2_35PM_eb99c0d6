@@ -1,0 +1,957 @@
+# SummitQuest — Phase 14: Final Testing, Optimization, Accessibility and PWA
+
+Starting version: v0.13.0
+
+Target version: v0.14.0
+
+This is the final development phase before public deployment.
+
+The repository transfer has already been verified:
+
+- Version v0.13.0.
+- Phase 13 visual redesign completed.
+- Six educational worlds.
+- 37 curriculum stages.
+- Expanded Educator Dashboard.
+- 98 passing automated tests across 21 suites.
+- Successful TypeScript verification.
+- Successful production build.
+
+Do not repeat a comprehensive repository audit.
+
+Read the existing project documentation and proceed directly with Phase 14.
+
+Do not introduce major new features, redesign the application again, or rebuild existing systems.
+
+The objective is production readiness.
+
+# CHECKPOINT 14A — FUNCTIONAL TESTING AND BUG FIXES
+
+## 1. Core application functionality
+
+Test the actual application through browser interactions wherever the environment supports them.
+
+Verify:
+
+- New student onboarding.
+- Avatar and companion selection.
+- Multiple student profiles.
+- Profile switching and deletion.
+- Adventure Headquarters.
+- Continue Learning.
+- Navigation between pages.
+- World selection.
+- Curriculum progression.
+- Educational prerequisite enforcement.
+- Settings persistence.
+- Browser back and forward navigation.
+- Refreshing pages.
+- Invalid or unavailable routes.
+
+Resolve confirmed bugs without unnecessary architectural changes.
+
+## 2. Educational functionality
+
+Verify all 37 curriculum stages across the six educational worlds.
+
+Math Mountain:
+- All 12 stages.
+- Interactive mathematical diagrams.
+- Geometry construction workspaces.
+- Question generation and answer validation.
+- Mathematical Proof Builder.
+- Stage-specific Boss Battles.
+- Final Summit Boss.
+- Completion certificates.
+
+Sound Island:
+- Audio playback.
+- Phonics and phonological activities.
+- Syllable counting.
+- Sound matching.
+- Supported pronunciation variants.
+- Audio-unavailable fallback.
+
+Word Forest:
+- Spelling.
+- Vocabulary.
+- Word construction.
+- Prefixes and suffixes.
+- Homophones.
+- Dataset integrity.
+- Supported spelling variants.
+
+Memory Valley:
+- Matching.
+- Memory grids.
+- Pattern reconstruction.
+- Sequencing.
+- Presentation and recall state.
+- Pause and resume without unintentionally revealing answers.
+
+Story Kingdom:
+- Reading comprehension.
+- Text evidence selection.
+- Inference.
+- Story sequencing.
+- Correctness of passage-based answers.
+
+Focus City:
+- Planning.
+- Organization.
+- Task sequencing.
+- Valid alternative task arrangements.
+- Checklists.
+- Assignment planning tools.
+
+Verify Discover, Explore, Practice, Challenge, and Boss Battle functionality wherever applicable.
+
+Check for incorrect answers, invalid question generation, missing activity components, impossible tasks, incomplete assessments, and misleading educational explanations.
+
+Preserve legitimate alternative answers.
+
+Do not claim that the curriculum has undergone professional educational validation unless that has actually occurred.
+
+## 3. Gamification verification
+
+Test:
+
+- XP and coin rewards.
+- Educational stars.
+- Player level progression.
+- Achievements.
+- Companion evolution.
+- Avatar customization.
+- Companion equipment.
+- Shop purchases.
+- Cosmetic ownership.
+- Quest completion.
+- Quest reward claims.
+- Adventure milestones.
+- Collection Book.
+
+Specifically test repeated clicks, rapid submissions, page refreshes during completion, and interrupted transactions.
+
+Ensure:
+
+- No duplicate reward payouts.
+- No negative coin balances.
+- No duplicate purchases.
+- No repeated achievement rewards.
+- No unintended loss of purchased items.
+- No false completion records.
+- No reward exploit through repeated page refreshes.
+
+Preserve existing reward values and progression requirements.
+
+## 4. Adaptive learning verification
+
+Test:
+
+- Concept-specific mastery.
+- Independent and assisted evidence.
+- Adaptive difficulty changes.
+- Manual difficulty selection.
+- Misconception detection.
+- Personalized Learning Path.
+- Revision Camp.
+- Spaced revision scheduling.
+- Revision reward limits.
+- Cross-world concept isolation.
+
+Ensure performance in one educational world does not incorrectly affect unrelated educational concepts.
+
+Ensure accessibility features, movement breaks, paused sessions, and unanswered questions do not produce incorrect-answer events.
+
+## 5. Educator Dashboard verification
+
+Test all eight dashboard sections.
+
+Verify:
+
+- Actual student-specific statistics.
+- World progress calculations.
+- Concept mastery summaries.
+- Performance trends.
+- Independent versus assisted accuracy.
+- Date filters.
+- Missing-evidence handling.
+- Learning history.
+- Revision recommendations.
+- CSV exports.
+- Printable reports.
+- Profile isolation.
+
+Confirm that exported and printed data corresponds only to the selected student and reporting period.
+
+Verify CSV escaping and spreadsheet formula injection prevention.
+
+Do not fabricate data to populate empty dashboard sections.
+
+Record completion of Checkpoint 14A in PROGRESS.md.
+
+# CHECKPOINT 14B — DATA INTEGRITY AND PERSISTENCE
+
+## 6. IndexedDB testing
+
+Verify actual browser IndexedDB behavior wherever browser testing is available.
+
+Test:
+
+- Creating a new profile.
+- Saving profile preferences.
+- Saving completed activities.
+- Saving rewards and purchases.
+- Saving concept mastery.
+- Saving revision schedules.
+- Saving activity sessions.
+- Refreshing the browser.
+- Closing and reopening the application.
+- Resuming unfinished activities.
+- Switching profiles.
+- Interrupted transactions.
+- Database initialization failures.
+- Storage quota failures where simulation is available.
+
+Ensure all writes remain associated with the correct profile.
+
+Do not silently reset the database when encountering errors.
+
+Do not display a successful save before the relevant transaction completes.
+
+Provide understandable recovery messages when persistence fails.
+
+## 7. Backup and restoration
+
+Verify the existing JSON backup and import system.
+
+Test:
+
+- Exporting a complete student profile.
+- Restoring a valid backup.
+- Importing as a separate profile.
+- Replacing an existing profile where supported.
+- Importing older supported backup versions.
+- Rejecting corrupted files.
+- Rejecting invalid data structures.
+- Handling missing optional fields.
+- Duplicate identifier handling.
+- Preserving educational progress.
+- Preserving purchased cosmetics.
+- Preserving mastery and revision history.
+- Preserving accessibility preferences.
+
+Ensure imported records cannot contaminate unrelated profiles.
+
+Reject unsupported or malformed backups safely.
+
+Preserve the current IndexedDB schema and backup format unless a genuine compatibility requirement necessitates a migration.
+
+Document any migration and test backward compatibility.
+
+## 8. Offline storage limitations
+
+Explain clearly within the appropriate settings or help interface that:
+
+- Student information is stored in the current browser.
+- Clearing browser data may remove student progress.
+- Uninstalling an application or changing devices may affect local records.
+- Private browsing may impose storage limitations.
+- JSON backups provide a way to transfer or recover progress.
+
+Do not claim that local storage is permanent or guaranteed.
+
+Do not introduce cloud synchronization or external accounts.
+
+Where supported, consider requesting persistent browser storage through navigator.storage.persist().
+
+Handle unsupported or denied persistent storage requests gracefully.
+
+Never make persistent-storage permission a requirement for using SummitQuest.
+
+Record completion of Checkpoint 14B.
+
+# CHECKPOINT 14C — RESPONSIVENESS AND ACCESSIBILITY
+
+## 9. Responsive layout verification
+
+Inspect representative pages at viewport widths of approximately:
+
+- 320px.
+- 375px.
+- 390px.
+- 768px.
+- 1024px.
+- 1280px.
+- 1920px.
+
+Verify:
+
+- Adventure Headquarters.
+- Learning Universe Map.
+- World progression maps.
+- Educational stage pages.
+- Geometry workspaces.
+- Proof Builder.
+- Reading activities.
+- Memory grids.
+- Focus City planning tools.
+- Boss Battles.
+- Avatar customization.
+- Expedition Shop.
+- Quest Journal.
+- Learning Path.
+- Revision Camp.
+- Educator Dashboard.
+- Settings.
+- Onboarding.
+
+Resolve:
+
+- Horizontal page overflow.
+- Clipped text.
+- Overlapping buttons.
+- Off-screen dialogs.
+- Unreadable mathematical diagrams.
+- Broken mobile navigation.
+- Inaccessible controls.
+- Excessive whitespace.
+- Inconsistent card sizing.
+- Poor touch interaction.
+
+Specifically check that the shop's Preview and Need X more buttons remain correctly proportioned and do not stretch unnecessarily or overflow their item cards.
+
+Preserve the Phase 13 visual identity.
+
+Make targeted corrections rather than redesigning completed pages.
+
+## 10. Accessibility verification
+
+Verify all three themes:
+
+- Soft Light.
+- Warm Paper.
+- Calm Dark.
+
+Test all existing accessibility features:
+
+- Atkinson Hyperlegible typography.
+- Font size adjustment.
+- Letter spacing.
+- Word spacing.
+- Line spacing.
+- Calm Focus Mode.
+- Reduced motion.
+- Movement breaks.
+- Text-to-speech.
+- Keyboard navigation.
+- Touch interaction.
+
+Test combinations of large font sizes and increased spacing.
+
+Ensure educational interfaces remain usable when text is enlarged.
+
+Verify:
+
+- Visible keyboard focus.
+- Logical focus order.
+- Accessible form labels.
+- Meaningful button names.
+- Dialog focus management.
+- Escape-to-close behavior where appropriate.
+- Focus restoration after closing dialogs.
+- Accessible error messages.
+- Meaningful image alternatives.
+- Screen-reader-friendly progress information.
+- Non-color-only correctness indicators.
+- Sufficient text and control contrast.
+- Accessible alternatives to drag-and-drop.
+
+Aim for WCAG 2.2 AA where applicable.
+
+Use free local accessibility testing tools where supported.
+
+Do not claim formal WCAG compliance or complete screen-reader accessibility without sufficient testing.
+
+## 11. Text-to-speech and audio
+
+Verify existing Web Speech functionality.
+
+Test:
+
+- Starting and stopping speech.
+- Replaying instructions.
+- Adjusting speech rate.
+- Changing activities during playback.
+- Browser voice availability.
+- Missing speech synthesis support.
+- Audio interruption.
+- Offline voice availability.
+
+Prevent multiple unwanted overlapping speech sessions.
+
+Use local speech voices where available.
+
+Clearly distinguish voices that can function offline from voices that may require connectivity.
+
+Do not introduce external speech APIs, paid speech services, or automatic remote requests.
+
+Do not misrepresent ordinary TTS output as validated isolated phoneme recordings.
+
+Provide meaningful alternatives when audio is unavailable.
+
+## 12. Motion and distraction control
+
+Verify that Reduced Motion and Calm Focus Mode meaningfully affect the redesigned interface.
+
+Disable or simplify:
+
+- Decorative animations.
+- Companion idle animations.
+- Excessive environmental effects.
+- Reward celebrations.
+- Nonessential moving backgrounds.
+- Distracting visual elements.
+
+Respect the browser's prefers-reduced-motion setting.
+
+Do not remove functional educational feedback when disabling decorative motion.
+
+Record completion of Checkpoint 14C.
+
+# CHECKPOINT 14D — PERFORMANCE OPTIMIZATION
+
+## 13. Establish performance baseline
+
+Measure the current v0.13.0 production build before optimizing.
+
+Record:
+
+- Total production output size.
+- Initial JavaScript size.
+- Initial JavaScript gzip size.
+- CSS size.
+- Largest JavaScript chunks.
+- Largest image and font assets.
+- Number of production files.
+- Build duration.
+- Available browser performance measurements.
+
+Earlier versions contained an initial JavaScript chunk of approximately 605 kB and a shared educational chunk of approximately 919 kB.
+
+Inspect current values rather than assuming those historical values remain accurate.
+
+## 14. JavaScript optimization
+
+Investigate oversized production chunks and unnecessary eager imports.
+
+Focus on:
+
+- StageActivityRouter.
+- Educational stage registration.
+- Shared SVG diagram components.
+- Mathematical construction workspaces.
+- RevisionQuestionRenderer.
+- Supportive educational world renderers.
+- Educator Dashboard.
+- Large local content datasets.
+- Avatar and companion artwork.
+- Animation libraries.
+
+Improve code splitting using existing lazy-loading architecture.
+
+Avoid importing every educational world or activity into the initial application bundle.
+
+Load educational content when the relevant world or stage is opened.
+
+Separate large shared modules where doing so provides meaningful performance benefits.
+
+Avoid circular dependencies and unnecessary barrel imports that prevent effective tree shaking.
+
+Do not create excessive tiny chunks merely to eliminate size warnings.
+
+Do not hide bundle warnings by increasing chunkSizeWarningLimit without addressing the underlying issue.
+
+## 15. Asset optimization
+
+Inspect all local images, SVGs, fonts, and decorative assets.
+
+Where beneficial:
+
+- Compress oversized images.
+- Convert suitable images to efficient formats such as WebP.
+- Optimize SVG markup.
+- Remove duplicate assets.
+- Remove genuinely unused assets.
+- Lazy-load nonessential illustrations.
+- Reuse shared decorative components.
+- Set suitable image dimensions to reduce layout shifts.
+
+Preserve the visual quality established in Phase 13.
+
+Do not rasterize interactive mathematical diagrams.
+
+Do not remove accessibility fonts or educational content to reduce file sizes.
+
+Keep all required assets local.
+
+## 16. Runtime optimization
+
+Investigate:
+
+- Unnecessary React component rerenders.
+- Repeated expensive calculations.
+- Excessive state subscriptions.
+- Duplicate educational dataset processing.
+- Large synchronous analytics calculations.
+- Excessive IndexedDB reads.
+- Unnecessary animation updates.
+- Memory leaks.
+- Unremoved event listeners.
+- Uncancelled speech playback.
+- Inefficient SVG interactions.
+
+Apply memoization only where demonstrably useful.
+
+Avoid premature optimization or unnecessary architectural complexity.
+
+Keep educational algorithms deterministic.
+
+## 17. Performance targets
+
+Aim for:
+
+- Initial JavaScript below 350 kB uncompressed where practical.
+- Largest individual JavaScript chunks below approximately 500 kB where practical.
+- Reduced initial loading time.
+- Smooth educational interactions on ordinary mobile devices.
+- Minimal layout shifts.
+- Responsive navigation.
+- Efficient subsequent visits.
+
+These are optimization targets, not reasons to remove functionality.
+
+Measure and report actual before-and-after results.
+
+Where Lighthouse or equivalent browser tools are available, measure representative production pages.
+
+Target good accessibility, performance, and best-practices scores.
+
+Do not invent Lighthouse results or claim measured improvements without actual measurements.
+
+Record completion of Checkpoint 14D.
+
+# CHECKPOINT 14E — PROGRESSIVE WEB APPLICATION
+
+## 18. PWA requirements
+
+Convert SummitQuest into an installable Progressive Web App.
+
+The application must remain:
+
+- Entirely client-side.
+- Zero-cost.
+- Compatible with free static website hosting.
+- Free of backend services.
+- Free of external APIs.
+- Free of API keys.
+- Free of runtime AI.
+- Free of billing requirements.
+
+Use a lightweight service worker implementation or a compatible free build-time PWA dependency where necessary.
+
+Select an approach compatible with the existing Vite version.
+
+Avoid unnecessary runtime dependencies.
+
+## 19. Web App Manifest
+
+Create a valid local web app manifest containing appropriate:
+
+- Application name: SummitQuest.
+- Short name.
+- Description.
+- Start URL.
+- Scope.
+- Standalone display mode.
+- Theme color.
+- Background color.
+- Application icons.
+- Maskable icons.
+- Education category where supported.
+
+Provide locally stored application icons, including appropriate 192x192 and 512x512 PNG sizes.
+
+Reuse the SummitQuest branding established in Phase 13.
+
+Ensure icons remain recognizable on mobile home screens.
+
+Ensure manifest paths and asset URLs work with the intended static hosting configuration.
+
+## 20. Service worker
+
+Implement production-only service worker registration.
+
+Do not interfere with Google AI Studio development previews, Vite hot module replacement, or development routing.
+
+Use a versioned cache strategy.
+
+Provide offline access to:
+
+- Application shell.
+- All six educational worlds.
+- All 37 curriculum stages.
+- Mathematical diagrams and construction tools.
+- Educational question generators.
+- Vocabulary and reading datasets.
+- Boss Battles.
+- Local visual assets.
+- Accessibility fonts.
+- Student profiles.
+- Adaptive learning.
+- Revision Camp.
+- Educator Dashboard.
+- Shop and customization interfaces.
+- Settings.
+
+Because the application uses lazy-loaded JavaScript chunks, ensure required educational chunks are explicitly included in the offline cache strategy.
+
+Do not assume visiting the homepage alone caches the entire application.
+
+Either precache the complete required application or provide a clearly identified offline download process.
+
+If full offline preparation is still in progress, communicate that accurately.
+
+Do not display Offline Ready until the necessary assets have successfully been cached.
+
+## 21. Cache management
+
+Implement safe cache versioning.
+
+Ensure:
+
+- Old application assets are cleaned up appropriately.
+- New releases do not mix incompatible old and new JavaScript chunks.
+- Cache updates do not delete IndexedDB student records.
+- An interrupted cache update does not unnecessarily break the current application.
+- Only application-owned caches are removed.
+- Cached application assets are distinguished from student data.
+- Static SPA navigation works offline.
+- Refreshing a valid application route while offline works after offline preparation.
+
+Do not store private student records in the service worker's HTTP response cache.
+
+Continue using IndexedDB for student information.
+
+## 22. Offline experience
+
+Provide an understandable offline status indicator.
+
+When offline, students should be able to continue educational activities and save progress locally after the application has completed offline preparation.
+
+Handle:
+
+- Losing connectivity during an activity.
+- Starting the installed application offline.
+- Opening a previously unvisited educational stage after full offline preparation.
+- Refreshing while offline.
+- Saving progress while offline.
+- Restoring connectivity.
+- Missing or evicted cached assets.
+- Unavailable offline speech voices.
+
+Where an activity cannot function without a particular browser capability, provide a clear explanation and suitable alternative.
+
+Do not claim that every browser or speech voice supports offline operation.
+
+## 23. Installation experience
+
+Provide a nonintrusive Install SummitQuest option where supported.
+
+Handle the browser's native installation prompt appropriately.
+
+For browsers that do not expose a programmatic installation prompt, provide concise installation guidance.
+
+Support applicable installation behavior on:
+
+- Desktop Chrome and Edge.
+- Android browsers.
+- iOS and iPadOS Safari through Add to Home Screen.
+- Other browsers where installation is supported.
+
+Do not assume all platforms expose identical PWA functionality.
+
+Do not repeatedly interrupt students with installation prompts.
+
+SummitQuest must remain fully usable without installation.
+
+## 24. Application update experience
+
+Implement a safe update notification when a new production version is available.
+
+Allow students to finish or save their current educational activity before activating an update.
+
+Do not force a reload during an active assessment or construction exercise.
+
+Avoid unconditional skipWaiting behavior that could cause incompatible application assets to mix.
+
+Verify that student progress survives application updates.
+
+Provide an appropriate update action when activation is safe.
+
+## 25. Offline testing
+
+Test the production build in a browser over localhost or an appropriate secure context.
+
+Verify:
+
+- Manifest validity.
+- Service worker registration.
+- Complete offline asset preparation.
+- Installation eligibility where supported.
+- Opening the application offline.
+- Accessing all six worlds offline.
+- Opening educational stages not previously visited.
+- Completing an educational activity offline.
+- Receiving and saving rewards offline.
+- Using Revision Camp offline.
+- Opening the educator dashboard offline.
+- Exporting a local backup offline.
+- Reloading valid application routes offline.
+- Updating application caches.
+- Preserving IndexedDB records during updates.
+
+If the development environment cannot execute these checks, document them as outstanding manual acceptance requirements.
+
+Do not report PWA or offline functionality as verified merely because a manifest and service worker exist.
+
+Record completion of Checkpoint 14E.
+
+# CHECKPOINT 14F — FINAL REGRESSION AND RELEASE PREPARATION
+
+## 26. Production cleanliness
+
+Inspect the entire production output and relevant configuration.
+
+Verify absence of:
+
+- Runtime AI SDKs.
+- Gemini API calls.
+- API keys.
+- Backend server dependencies.
+- External analytics.
+- Tracking scripts.
+- Development sandbox controls.
+- DevProgressionHarness.
+- Pasted development prompts.
+- Temporary development artifacts.
+- Accidentally included credentials.
+- Unnecessary source maps or sensitive build artifacts.
+
+Remove obsolete AI Studio template metadata indicating server-side Gemini capabilities if it still exists.
+
+Clean up unused dependencies only after confirming they are unnecessary.
+
+Use a meaningful SummitQuest package name if the old generic template name remains.
+
+Maintain npm compatibility and reproducible installation.
+
+Do not introduce paid services.
+
+## 27. Automated testing
+
+Preserve all 98 existing passing tests across 21 suites.
+
+Add meaningful automated tests where applicable for:
+
+- Identified bug regressions.
+- Dataset integrity.
+- Persistence failure handling.
+- Profile isolation.
+- Reward deduplication.
+- Backup validation.
+- Analytics correctness.
+- PWA cache configuration.
+- Offline asset completeness.
+- Application update handling.
+- Accessibility-related interaction logic.
+
+Use actual browser integration or end-to-end tests wherever the environment supports them.
+
+Prioritize representative end-to-end scenarios covering onboarding, educational completion, reward persistence, profile switching, backup restoration, and offline use.
+
+Do not weaken, delete, or skip existing tests to obtain a passing result.
+
+Run:
+
+npm test
+
+npm run lint
+
+npm run clean
+
+npm run build
+
+Require zero failing automated tests and zero TypeScript errors before declaring automated verification complete.
+
+## 28. Deployment readiness
+
+Prepare the production output for future free static website hosting.
+
+Verify:
+
+- Production build generates a self-contained dist directory.
+- No server-side execution is required after building.
+- No environment variables or secrets are required.
+- No paid services are required.
+- All essential assets are included locally.
+- Application routes can be served through a suitable SPA fallback.
+- Service worker and manifest paths are correct.
+- Static hosting instructions are documented.
+- Build and preview instructions are documented.
+
+Do not deploy the application yet.
+
+Deployment belongs to Phase 15.
+
+## 29. Manual acceptance checklist
+
+Create a concise MANUAL_TESTING.md document.
+
+Include step-by-step instructions for manually verifying:
+
+- Desktop and mobile appearance.
+- All six educational worlds.
+- Representative activities in every curriculum stage.
+- Geometry dragging and construction.
+- Proof Builder.
+- Audio playback.
+- Keyboard-only navigation.
+- All three themes.
+- Accessibility sliders.
+- Calm Focus Mode.
+- Reduced motion.
+- Shop purchases.
+- Companion evolution.
+- Quest rewards.
+- Student profile isolation.
+- Browser reload persistence.
+- Backup export and import.
+- Educator Dashboard.
+- Printing and CSV exports.
+- PWA installation.
+- Offline preparation.
+- Offline educational activity completion.
+- Application updates.
+
+Mark each check as:
+
+- Automatically verified.
+- Manually verified.
+- Failed.
+- Not yet tested.
+
+Do not mark unexecuted tests as passed.
+
+## 30. Documentation and recovery checkpoints
+
+Update PROGRESS.md throughout implementation.
+
+Record checkpoints separately:
+
+- 14A: Functional testing and bug fixes.
+- 14B: Data integrity and persistence.
+- 14C: Responsiveness and accessibility.
+- 14D: Performance optimization.
+- 14E: Progressive Web App.
+- 14F: Final regression and release preparation.
+
+After each meaningful checkpoint, record completed work, actual test results, modified files, outstanding issues, and the exact next task.
+
+Continue automatically between checkpoints when verification succeeds.
+
+If interrupted by usage limits, preserve the latest stable implementation and document precisely where development stopped.
+
+Update:
+
+- PROJECT_SPEC.md
+- DEVELOPMENT_RULES.md
+- PROGRESS.md
+- CHANGELOG.md
+- TESTING.md
+- MANUAL_TESTING.md
+- package.json
+
+Set the version to v0.14.0 after implementation and automated verification are successful.
+
+Clearly distinguish implementation completion from outstanding manual acceptance testing.
+
+## 31. Final implementation report
+
+Provide a concise final report containing:
+
+A. Phase 14 checkpoint status.
+
+B. Bugs discovered and fixed.
+
+C. Educational functionality verification.
+
+D. IndexedDB and backup verification.
+
+E. Responsive design improvements.
+
+F. Accessibility verification.
+
+G. Before-and-after performance comparison.
+
+H. Initial JavaScript bundle size before and after optimization.
+
+I. Largest JavaScript chunks before and after optimization.
+
+J. PWA implementation status.
+
+K. Offline functionality and verification status.
+
+L. Application installation and update behavior.
+
+M. Actual automated test count and results.
+
+N. TypeScript and production build results.
+
+O. Outstanding manual browser testing.
+
+P. Known limitations and unresolved issues.
+
+Q. Production deployment readiness.
+
+R. Final project version.
+
+S. Remaining Phase 15 tasks.
+
+Do not claim production readiness if critical functionality, persistence, or offline behavior remains broken.
+
+Do not invent benchmark results, screenshots, test outcomes, or browser verification.
+
+## 32. Final scope restrictions
+
+Do not:
+
+- Add new educational worlds.
+- Add new major educational features.
+- Redesign the entire application again.
+- Change educational progression unnecessarily.
+- Alter reward values or shop prices.
+- Reset existing student data.
+- Introduce runtime AI.
+- Introduce external APIs.
+- Introduce a backend.
+- Introduce paid services.
+- Deploy the application publicly.
+
+Focus exclusively on making the existing SummitQuest application stable, accessible, optimized, installable, and prepared for deployment.
+
+Phase 15 will be handled separately.
+
+Prioritize actual implementation and testing over lengthy analysis or repeated audits.
+
+Begin Phase 14 now.
